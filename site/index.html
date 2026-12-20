@@ -109,17 +109,19 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
       <p class="lead"><i>Open data on police-reported tows in Houston.</i></p>
       <h2>About</h2>
       <ul>
-        <li>Built on HPD-reported tows recorded in GovTow, through Find My
-        Towed Car. Every number means that, never all tows in Houston.</li>
-        <li>Vehicles are searchable within 30 days of tow and 30 days after
-        release, so the data is a moving window, not an archive.</li>
-        <li>Conceptual model and ubiquitous language settled first, before
-        any technical work: a Tow is not a query result, Tow Time is unknown
-        unless actually reported, and a Storage Lot is a Storage Lot.</li>
-        <li>Five measures settled: tow count, lot concentration, extra haul
-        distance, time in storage, and maximum storage fees.</li>
-        <li>Geography, weather, and VIN-decoded vehicle mix are proposed,
-        each gated on a source check before anything is published.</li>
+        <li><strong>Questions:</strong> Who tows cars in Houston? Where from,
+        and to which storage lots? Do a few companies and lots get most of
+        the work?</li>
+        <li><strong>Also tracked:</strong> how far cars are taken, how long
+        they sit in storage, and what that storage can cost</li>
+        <li><strong>Source:</strong> HPD-reported tows recorded in GovTow,
+        through Find My Towed Car. Never all tows in Houston, and every
+        number will say so</li>
+        <li><strong>Status:</strong> No dashboard yet. GovTow lists a tow for
+        about 30 days, so daily capture comes first, then the first chart</li>
+        <li><strong>Built by:</strong> <a href="https://bryangalindo.com">Bryan
+        Galindo</a>. Follow the <a href="/logs/">build log</a>, or see the
+        plan on the <a href="/roadmap/">roadmap</a></li>
       </ul>
       <p><a href="https://github.com/bryangalindo/opentow/blob/main/docs/conceptual-model.md">Read
       the conceptual data model</a></p>
