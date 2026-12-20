@@ -21,8 +21,10 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
 - Scope is HPD-reported tows recorded in GovTow, 30-day window. Never
   claim counts cover all Houston tows. Count Tows, never records —
   the same tow appears in many daily query results.
-- Owner and lien holder are out of scope: no owner-shaped concept in
-  models or metrics.
+- Modelling follows domain-driven design: the ubiquitous language in
+  `docs/conceptual-model.md` is authoritative; GovTow/source terms are
+  a foreign context, translated at the boundary, never adopted raw;
+  owner and lien holder are outside the bounded context.
 - No PII in this public repo. Samples are redacted; keep them that
   way. Never commit real VINs, plates, phone numbers, owner details.
 - Unknown source terms (status meaning, disposition, flags) stay
