@@ -1,0 +1,21 @@
+# OpenTow
+
+An attempt at Houston's first analytical dashboard on towing data.
+
+OpenTow is built on data from Find My Towed Car, powered by GovTow, a
+service of the Houston Police Department's Auto Dealers Detail. That
+source covers HPD-reported tows only, searchable within 30 days of tow
+and 30 days after release, so every number here means HPD-reported tows
+recorded in GovTow, never all tows in Houston.
+
+## Status
+
+Conceptual model settled, December 2026. No dashboard yet. The model
+defines what exists in Houston towing, what the words mean, and what
+questions the data should answer, before any technical design.
+
+## Docs
+
+- [Conceptual data model](docs/conceptual-model.md) — ubiquitous
+  language, entities and relationships, metrics catalog, provenance and
+  counting rules, explicit unknowns, and the decision log.
