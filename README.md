@@ -1,6 +1,12 @@
 # OpenTow
 
-Open data on police-reported tows in Houston.
+Open data on police-reported tows in Houston. Live at
+[opentow.io](https://opentow.io), with a
+[build log](https://opentow.io/logs/).
+
+Who tows vehicles in Houston, from where, to which storage lots, and
+how concentrated is it? OpenTow describes towing. It does not judge
+any company, lot, or property.
 
 OpenTow is built on data from Find My Towed Car, powered by GovTow, a
 service of the Houston Police Department's Auto Dealers Detail. That
@@ -10,9 +16,9 @@ recorded in GovTow, never all tows in Houston.
 
 ## Status
 
-Conceptual model settled, December 2026. No dashboard yet. The model
-defines what exists in Houston towing, what the words mean, and what
-questions the data should answer, before any technical design.
+Conceptual model, metrics, and roadmap settled, December 2026. No
+dashboard or pipeline yet. Daily capture comes first, because the
+source only lists a tow for about 30 days.
 
 ## Docs
 
