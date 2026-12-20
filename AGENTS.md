@@ -12,6 +12,10 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
   it into context by default; this is a pointer, not an import.
 - `data/samples/govtow/README.md`: where the samples came from and
   how they were redacted.
+- `docs/metrics.md`: questions, measures, and breakdowns.
+- `docs/source.md`: GovTow scope rules, counting rules, unknowns, and
+  sample evidence.
+- `docs/decisions.md`: the decision log, and what is deferred.
 
 ## Project rules
 
