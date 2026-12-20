@@ -1,6 +1,6 @@
 # OpenTow
 
-Houston's first analytical dashboard on towing data.
+Houston's first towing dashboard.
 Live at https://opentow.io (Cloudflare Pages, deploys from `main`,
 output folder `site/`, no build step).
 Stack: dbt + DuckDB, Python, static site in `site/`.
