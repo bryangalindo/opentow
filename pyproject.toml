@@ -1,7 +1,7 @@
 [project]
 name = "opentow"
 version = "0.1.0"
-description = "Houston's first towing dashboard"
+description = "Open data on police-reported tows in Houston"
 requires-python = ">=3.14"
 dependencies = []
 

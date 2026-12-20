@@ -1,6 +1,6 @@
 # OpenTow
 
-Houston's first towing dashboard.
+Open data on police-reported tows in Houston.
 
 OpenTow is built on data from Find My Towed Car, powered by GovTow, a
 service of the Houston Police Department's Auto Dealers Detail. That

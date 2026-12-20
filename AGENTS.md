@@ -1,6 +1,6 @@
 # OpenTow
 
-Houston's first towing dashboard.
+Open data on police-reported tows in Houston.
 Live at https://opentow.io (Cloudflare Pages, deploys from `main`,
 output folder `site/`, no build step).
 Stack: dbt + DuckDB, Python, static site in `site/`.
