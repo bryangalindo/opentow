@@ -1,7 +1,7 @@
 # Decisions
 
 Every settled decision behind [conceptual-model.md](conceptual-model.md),
-[metrics.md](metrics.md), and [source.md](source.md), settled with Bryan
+[metrics.md](metrics.md), and [govtow.md](govtow.md), settled with Bryan
 Dec 17-20, 2026, one decision at a time. Numbers never change. A decision
 that replaces an earlier one says so.
 

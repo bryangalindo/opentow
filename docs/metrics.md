@@ -44,7 +44,7 @@ Unless a card says otherwise, a measure:
 - shows tows with an unknown value as their own group, kept in any
   Share's denominator;
 - treats a Tow Date's count as provisional until it is Settled (see
-  [source.md](source.md)), and
+  [govtow.md](govtow.md)), and
   shows a Tow Date that can't be Settled as missing, never zero;
 - describes, and never names a single home or private person.
 

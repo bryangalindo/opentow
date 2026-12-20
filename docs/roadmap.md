@@ -3,7 +3,7 @@
 How OpenTow gets from a settled conceptual model to a public dashboard.
 The language, measures, and source rules live in
 [conceptual-model.md](conceptual-model.md), [metrics.md](metrics.md), and
-[source.md](source.md); this file covers order, gates, and open decisions.
+[govtow.md](govtow.md); this file covers order, gates, and open decisions.
 Written Dec 20, 2026.
 
 ## 1. Where OpenTow stands
@@ -40,7 +40,7 @@ flowchart TD
 
 | Phase | Status | Deliverables | Exit criteria |
 |---|---|---|---|
-| 0 · Questions and conceptual model | Done | conceptual-model.md, metrics.md, source.md, decisions.md | Conceptual model settled |
+| 0 · Questions and conceptual model | Done | conceptual-model.md, metrics.md, govtow.md, decisions.md | Conceptual model settled |
 | 1 · Start daily capture | Not started | Capture design (technical-design.md §1), then the capture script with pytest, private raw archive, daily schedule, manifest, missed-day alert | Design written, decisions 2 and 3 logged; 7 straight days captured with complete manifests |
 | 2 · Thin slice | Not started | Logical model and data design (logical-model.md, technical-design.md §2), then the dbt project, staging, intermediate, `fct_tows` and its dimensions, JSON export, first chart | Design written; `dbt build` green; the samples give 348 source identifiers and 345 Tows |
 | 3 · Headline dashboard | Not started | Site design (technical-design.md §3), then the wrecker name matching seed, Tow count by company and lot, Lot Concentration | Design written; every number states its Period and scope; privacy check passed |

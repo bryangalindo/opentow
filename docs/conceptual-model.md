@@ -3,7 +3,7 @@
 What exists in Houston towing, and what the words mean. No tables,
 columns, or pipeline design. The questions OpenTow answers are in
 [metrics.md](metrics.md), how OpenTow observes the source is in
-[source.md](source.md), and every decision behind all three is in
+[govtow.md](govtow.md), and every decision behind all three is in
 [decisions.md](decisions.md).
 
 ## 1. Purpose and scope
@@ -13,7 +13,7 @@ Find My Towed Car, powered by GovTow, a service of the Houston Police
 Department's Auto Dealers Detail, which regulates storage lots and wreckers.
 Every Tow in this model is an HPD-reported tow recorded in GovTow, never
 all tows in Houston. The source's own scope rules are in
-[source.md](source.md).
+[govtow.md](govtow.md).
 
 Out of scope: vehicle owner and lien holder. They exist in the wider
 towing domain (notification, release, auction) but are outside OpenTow's
@@ -30,20 +30,20 @@ conversation, documents, metrics, and eventually code.
 |---|---|---|
 | Tow | One vehicle being towed once, from a place, by a wrecker company, to a storage lot | One record in a daily query result |
 | Tow Date | The calendar date the tow happened. Always known | Query date; received date; record creation date |
-| Tow Time | The time of day the tow happened, when actually reported. Otherwise explicitly unknown. What a reported time means is open (source.md, Unknowns) | Midnight. A reported 00:00 means time unknown |
+| Tow Time | The time of day the tow happened, when actually reported. Otherwise explicitly unknown. What a reported time means is open (govtow.md, Unknowns) | Midnight. A reported 00:00 means time unknown |
 | Towed From | The place the vehicle was picked up | The storage lot's address |
 | Vehicle | The vehicle that was towed, identified primarily by VIN, with license plate and state as fallback evidence | A license plate alone; plates change and are reissued |
 | Vehicle Unidentified | A tow whose vehicle has neither VIN nor plate. Counted in tow totals, and shown as its own group wherever the Vehicle matters | A tow that did not happen |
 | Wrecker Company | The company that performed the tow | The storage lot, even when names overlap |
 | Storage Lot | The licensed place where a towed vehicle is held. Glossary alias: vehicle storage facility | Wrecker company; a generic location |
 | Storage Stay | The period a vehicle is held at a storage lot, from received to released | The tow itself; a stay begins after the tow ends |
-| Received | The vehicle arrived at the storage lot. Whether every reported Received is a real arrival is open (source.md, Unknowns) | The tow happened |
+| Received | The vehicle arrived at the storage lot. Whether every reported Received is a real arrival is open (govtow.md, Unknowns) | The tow happened |
 | Released | The vehicle left the storage lot, as reported by the source | Presumed Released |
 | Presumed Released | The vehicle stopped appearing in the source while the source's own rules say it should still be listed. Always labelled as presumed | A reported release; a tow that dropped out once its listing period ended |
 | Make | The vehicle's manufacturer, by name | Model. The source carries a make code and no model |
 | VIN | Vehicle Identification Number, the vehicle's primary identifier | License plate |
 | Double Report | Two or more source records, under different source identifiers, for the same Vehicle at the same Storage Lot on the same Tow Date. Counts as one Tow | A vehicle towed twice; a second tow that day to a different lot |
-| Tow Type | Which kind of tow, under Texas law: an Incident Management Tow (police summon a wrecker to an accident or incident) or a Private Property Tow (a parking facility owner authorises it without the vehicle owner's consent). Every GovTow tow is one of the two. Whether the source records which is open (source.md, Unknowns) | A guess from the pickup address |
+| Tow Type | Which kind of tow, under Texas law: an Incident Management Tow (police summon a wrecker to an accident or incident) or a Private Property Tow (a parking facility owner authorises it without the vehicle owner's consent). Every GovTow tow is one of the two. Whether the source records which is open (govtow.md, Unknowns) | A guess from the pickup address |
 | Period | A stated, inclusive range of Tow Dates. Every metric names its Period | The source's query window; the 30-day search window |
 | Share | A count divided by all Tows in the same Period and scope. Tows with an unknown value stay in the denominator | A share of identified tows only |
 | Baseline | The typical Tow count for the same day of week over the previous eight weeks | The average of all days |
@@ -70,7 +70,7 @@ erDiagram
 - **Tow**: the central event. A Wrecker Company performs it, and it moves
   one Vehicle from one Towed-From Location to one Storage Lot. A tow has
   its own identity in OpenTow; the source's towing identifier is a
-  reference to it, assumed one-to-one and monitored (source.md, Unknowns).
+  reference to it, assumed one-to-one and monitored (govtow.md, Unknowns).
 - **Vehicle**: can be towed many times. Its identity matters for Double
   Reports and vehicle mix.
 - **Wrecker Company**: performs many Tows.
@@ -97,7 +97,7 @@ Not attributes of any concept: query-window dates, masked VIN, status,
 disposition, record type, body colour, stolen / blocked / paid flags,
 phone numbers, audit actor identifiers, owner fields. They stay in the
 archive. Status, disposition, and record type are used only as evidence
-for the unknowns in source.md.
+for the unknowns in govtow.md.
 
 ## Sources
 
