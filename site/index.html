@@ -87,15 +87,17 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>Questions and measures settled, model split into four docs</h3>
-      <p>Settled eleven more decisions, one at a time. The guiding question is
-      now who tows vehicles in Houston, from where, to which storage lots,
-      and how concentrated that is. The metrics became five measures and
-      nine ways to split them. A sample check found some tows listed twice
-      under different source identifiers, so OpenTow now counts each as one
-      tow. The
-      model now lives in four docs: the conceptual model, metrics, the
-      GovTow source, and the decision log.</p>
+      <h3>Repo tooling, redacted samples, Python 3.14</h3>
+      <p>I set up the repo's working rules and tooling. AGENTS.md is the
+      canonical agent file and CLAUDE.md just points to it. The rules cover
+      domain-driven design, test-driven development, trunk-based development,
+      and a humanizer pass on all prose. Pre-commit hooks run ruff and
+      sqlfluff. I copied the three September 2025 GovTow sample files from
+      the original private repo and redacted the identifiers, so repeat tows
+      can still be studied without publishing real VINs or plates. Python is
+      pinned to 3.14, which current Airflow and dbt both support. I also
+      copied a source-schema file over, then dropped it. The samples and
+      conceptual model already carry that evidence.</p>
     </article>
 
     <article>
