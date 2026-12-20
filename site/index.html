@@ -102,13 +102,32 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>Conceptual model settled, repo and page created</h3>
+      <h3>Conceptual model and metrics settled, repo and page created</h3>
       <p>All eight modelling decisions closed, one at a time: tow identity,
       tow date and time, Storage Lot as the one term, vehicle identity,
       Storage Stay as a concept, owner out of scope, core metrics frozen,
       attributes by concept. Snapshot was removed from the domain model and
       kept as a provenance note. The model is published in the repo with a
       Mermaid diagram, and this page went up.</p>
+      <p>Later that day, eleven more decisions closed the same way. The
+      guiding question is now who tows vehicles in Houston, from where, to
+      which storage lots, and how concentrated that is. OpenTow describes
+      towing and doesn't judge companies, because the source records
+      nothing about consent, fees charged, or intent. The metrics became
+      five measures (tow count, lot concentration, extra haul distance,
+      time in storage, maximum storage fees) and nine ways to split them,
+      from wrecker company and storage lot to Super Neighborhood and US
+      federal holidays.</p>
+      <p>Checks on the samples changed some definitions. A few tows appear
+      twice under different source identifiers, so the same vehicle at the
+      same lot on the same day now counts as one tow. Most reported tow
+      times match the minute the lot received the vehicle, so what tow time
+      means stays an open question. The samples were pulled in February
+      2026, five months after the tows, and still showed no releases.
+      OpenTow will snapshot the source daily and keep every snapshot, and a
+      vehicle that drops out early is labelled presumed released, never
+      simply released. The model now lives in four docs: the conceptual
+      model, metrics, the GovTow source, and the decision log.</p>
     </article>
 
     <article>
