@@ -8,15 +8,18 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
 ## Read first
 
 - `docs/conceptual-model.md`: the model and ubiquitous language,
-  settled. Read it before modelling or naming anything. Don't import
-  it into context by default; this is a pointer, not an import.
+  settled. Read it before modelling or naming anything. Its companions
+  are `docs/metrics.md` (questions, measures, breakdowns),
+  `docs/source.md` (GovTow rules, unknowns, sample evidence), and
+  `docs/decisions.md` (decision log). Don't import them into context by
+  default; these are pointers, not imports.
 - `data/samples/govtow/README.md`: where the samples came from and
   how they were redacted.
 
 ## Project rules
 
 - Modelling follows domain-driven design. For language, scope,
-  counting, and metrics, the conceptual model wins, and this file
+  counting, and metrics, the docs above win, and this file
   doesn't repeat it. Source terms come from a foreign context:
   translate them at the boundary, never adopt them raw.
 - No PII in this public repo. Samples are redacted; keep them that
