@@ -20,8 +20,8 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
 ## Project rules
 
 - Modelling follows domain-driven design. For language, scope,
-  counting, and metrics, the conceptual model wins, and this file
-  doesn't repeat it. Source terms come from a foreign context:
+  counting, and metrics, the docs above win, and this file doesn't
+  repeat them. Source terms come from a foreign context:
   translate them at the boundary, never adopt them raw.
 - No PII in this public repo. Samples are redacted; keep them that
   way. Never commit real VINs, plates, phone numbers, owner details.

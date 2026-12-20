@@ -16,9 +16,8 @@ questions the data should answer, before any technical design.
 
 ## Docs
 
-- [Conceptual data model](docs/conceptual-model.md) — ubiquitous
-  language, entities and relationships, metrics catalog, provenance and
-  counting rules, explicit unknowns, and the decision log.
+- [Conceptual data model](docs/conceptual-model.md): ubiquitous
+  language, entities and relationships, and attributes.
 - [Metrics](docs/metrics.md): questions, measures, and breakdowns.
 - [Source](docs/source.md): GovTow scope rules, counting rules, unknowns,
   and evidence from the samples.
