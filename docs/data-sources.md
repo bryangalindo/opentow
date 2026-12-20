@@ -122,6 +122,44 @@ VIN decoding and a vehicles-on-the-road denominator. Weather needs a
 weather feed. Actual charges need operator or owner records that no
 public source publishes.
 
+## How the prototype pulled each source
+
+On Dec 20, 2026 I pulled every free, no-key source into a local
+DuckDB prototype: 13 pulled, 4 partial, 30 skipped. The skipped
+ones are the contract, records-request, paid, and restricted rows
+in the tables above. What follows is what each pull was, so the
+difficulty ratings rest on evidence. The puller is in
+[`prototype/pull.py`](../prototype/pull.py).
+
+| Source | Type | How it was pulled | Result |
+|---|---|---|---|
+| FindMyTowedCar.com / GovTow | Undocumented JSON API | `api.govtow.com/HPDFMTC/Vehicle/GetVehicleSearch`, advanced search with `towedToDate` only, pageSize 20, no auth. Endpoint found in the site's Angular bundle | 769 recordcount, but ordering is unstable between requests: one pass over all pages gave 607 distinct tows, three passes unioned to 758. Window is about 3 days, all status Received. Completeness has to count distinct Towing_Ids across repeat passes |
+| GovTow make/year/complaint lists | Undocumented JSON API | `Complaint/GetMake`, `GetYear`, `GetComplainType` on the same API | 95 makes, 21 years, 3 complaint types. Make in tow records is the numeric Make_Id from this list |
+| GovTow rates | Undocumented JSON API | `Vehicle/GetRates?TowingId=` for 10 sampled tows | 1 returned an estimate ($305.74 day one: $232 tow, $22.85 storage, $22.85 impound, $24.26 city fee), 9 returned HTTP 500. Not a reliable charges feed as-is |
+| FindMyTowedCar.org, Harris County | Blazor web app | Homepage inspected only | Behind reCAPTCHA. Not scraped, so this is harder than medium for scheduled pulls |
+| TDLR licence registry | Socrata API | `data.texas.gov/resource/7358-krk7.json`, filtered to Harris County and licence types matching tow/storage | 3,295 tow-operator licences. No vehicle-storage-facility licence type exists in the dataset, business address and phone are populated on 6 rows, and exact-name matching against GovTow wrecker companies matched 0 of 128. This does not solve lot identity |
+| City of Houston GIS | ArcGIS REST | Super Neighborhoods FeatureServer query, GeoJSON | 88 boundaries with geometry |
+| H-GAC regional GIS | ArcGIS REST | SuperNeighborhood ACS MapServer query, attributes only | 88 rows of ACS 2023 population and demographics by super neighborhood |
+| Census TIGERweb | ArcGIS REST | Tract layer query, Harris County, attributes only | 1,115 tracts |
+| Census ACS | Keyed JSON API | `api.census.gov/data/2024/acs/acs5`, tract/place/county, population, households, median income, housing units | 1,117 rows. A key is now required; activation took minutes to propagate. Tract population ties out exactly against Census Reporter (4,838,303), which also works keyless |
+| Census Geocoder | JSON API, no key | One-line address endpoint, 6 TDLR business addresses | 6 of 6 matched, with tract GEOID. Clean addresses only; GovTow lot addresses are messier |
+| OpenStreetMap Nominatim | JSON API, no key | Search endpoint, 5 addresses at 1 request/second | 3 of 5 matched; suite addresses missed |
+| OpenStreetMap POIs | Overpass API | Name contains tow/towing as a word, Houston bounding box | 13 places, 2 of them streets. Not a lot registry |
+| Routing (OSRM) | JSON API, no key | Public demo server, 5 lot-to-downtown routes | Distance and duration returned. Demo server terms apply |
+| NHTSA vPIC | JSON API, no key | `GetAllMakes` | 12,491 makes. Decoding is per VIN or batch; not exercised |
+| Houston 311 | ArcGIS REST | Recent service-requests FeatureServer, latest 1,000 | Cases already carry super neighborhood, council district, and coordinates. Parking citations are an XLS-only legacy file and HPD crime stats are HTML links with no dataset, so neither was pulled |
+| Weather (Open-Meteo) | JSON API, no key | Archive endpoint, daily, downtown Houston, Sep 1 to Dec 19, 2025 | 110 days of temperature and precipitation |
+| USGS gauges | RDB text download | NWIS site service, Harris County stream gauges | 62 active gauges. FEMA floodplain service was unreachable; Harris County flood gauges not attempted |
+| Calendar (Nager.Date) | JSON API, no key | US public holidays 2025 to 2027 | 51 federal holidays; Texas and city holidays not included |
+| HCAD parcels | ArcGIS catalog search | Searched arcgis.com for HCAD parcel services | 10 candidate services found, none pulled. Parcel data is still untested |
+
+Three ratings change on this evidence. Harris County's lookup moves
+toward hard because of reCAPTCHA. The TDLR registry stays easy to
+pull but feeds less than hoped, since storage facilities and
+addresses are mostly absent. GovTow stays medium, with a condition:
+a scheduled pull works, but only if you repeat the passes and union
+on distinct Towing_Ids. One pass over the pages is not enough.
+
 ## Sources
 
 Checked Dec 20, 2026. Harris County Sheriff towing page and the

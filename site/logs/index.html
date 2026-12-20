@@ -109,6 +109,23 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
+      <h2>Pulling every source we could</h2>
+      <p>I built a throwaway prototype that pulls every free source in
+      the data-source list into DuckDB: 13 pulled, 4 partial, 30 that
+      need a contract, a records request, or money. GovTow's search
+      ordering shifts between requests, so one pass over its pages
+      missed about a fifth of the tows; repeat
+      passes unioned on distinct tow IDs got to 758 of 769, and that
+      is how daily capture will have to work. The TDLR licence
+      registry has tow operators only, no storage facilities and
+      almost no addresses, so it does not solve lot identity. And
+      Harris County's lookup sits behind a captcha. The doc now
+      records how each source was pulled, and the puller is in the
+      repo under prototype/. Its outputs stay local, because they
+      contain real plates and VINs.</p>
+    </article>
+    <article>
+      <time datetime="2026-12-20">December 20, 2026</time>
       <h2>Where the data could come from</h2>
       <p>I listed every data source OpenTow could use and ruled none of
       them out: the GovTow public search we already sample, a direct feed

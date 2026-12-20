@@ -10,3 +10,8 @@ dbt_packages/
 logs/
 *.duckdb
 *.duckdb.wal
+
+# prototype pull outputs (contain plates/VINs; never commit)
+prototype/raw/
+prototype/csv/
+prototype/.venv/
