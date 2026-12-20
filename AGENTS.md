@@ -52,7 +52,3 @@ Development is test-driven: write the failing test first (dbt tests
 for models, pytest for Python), then make it pass. A bug fix starts
 with a test that reproduces it.
 
-## Lessons
-
-- Conceptual model before technical details. Staging/table talk during
-  modelling confused scope.
