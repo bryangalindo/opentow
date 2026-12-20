@@ -1,0 +1,458 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1226" viewBox="0 0 1640 1226" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<rect width="1640" height="1226" fill="#ffffff"/>
+<text x="24" y="42" font-size="30" font-weight="700" fill="#212529">OpenTow data sources by metric</text>
+<text x="24" y="72" font-size="17" fill="#555555">Colour is difficulty of pulling the source on a schedule. Checked Dec 20, 2026. Nothing ruled out.</text>
+<rect x="24" y="88" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="50" y="103" font-size="16" fill="#212529">Easy</text>
+<rect x="144" y="88" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="170" y="103" font-size="16" fill="#212529">Medium</text>
+<rect x="264" y="88" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="290" y="103" font-size="16" fill="#212529">Hard</text>
+<circle cx="393" cy="97" r="8" fill="#555555"/><text x="410" y="103" font-size="16" fill="#212529">feeds directly</text>
+<circle cx="583" cy="97" r="8" fill="#ffffff" stroke="#555555" stroke-width="3"/><text x="600" y="103" font-size="16" fill="#212529">partial or context</text>
+<text x="489.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Tow</text>
+<text x="489.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">count</text>
+<text x="607.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Company, lot</text>
+<text x="607.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">+ concentration</text>
+<text x="725.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Pickup place</text>
+<text x="725.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">+ Area</text>
+<text x="843.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Extra</text>
+<text x="843.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Haul</text>
+<text x="961.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Tow</text>
+<text x="961.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Type</text>
+<text x="1079.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Vehicle</text>
+<text x="1079.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">mix</text>
+<text x="1197.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Weather, calendar</text>
+<text x="1197.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">+ spikes</text>
+<text x="1315.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Time in</text>
+<text x="1315.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">storage</text>
+<text x="1433.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Fees /</text>
+<text x="1433.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">actual cost</text>
+<text x="1551.0" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">Beyond HPD</text>
+<text x="1551.0" y="141" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">scope</text>
+<rect x="12" y="150" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="158" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="54" y="173" font-size="16" fill="#212529">GovTow public search (current)</text>
+<line x1="489.0" y1="150" x2="489.0" y2="184" stroke="#e3e5e7"/>
+<circle cx="489.0" cy="167.0" r="10" fill="#dd8a00"/>
+<line x1="607.0" y1="150" x2="607.0" y2="184" stroke="#e3e5e7"/>
+<circle cx="607.0" cy="167.0" r="10" fill="#dd8a00"/>
+<line x1="725.0" y1="150" x2="725.0" y2="184" stroke="#e3e5e7"/>
+<circle cx="725.0" cy="167.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="843.0" y1="150" x2="843.0" y2="184" stroke="#e3e5e7"/>
+<line x1="961.0" y1="150" x2="961.0" y2="184" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="150" x2="1079.0" y2="184" stroke="#e3e5e7"/>
+<circle cx="1079.0" cy="167.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1197.0" y1="150" x2="1197.0" y2="184" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="150" x2="1315.0" y2="184" stroke="#e3e5e7"/>
+<circle cx="1315.0" cy="167.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1433.0" y1="150" x2="1433.0" y2="184" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="150" x2="1551.0" y2="184" stroke="#e3e5e7"/>
+<rect x="24" y="192" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="207" font-size="16" fill="#212529">GovTow / HPD direct feed</text>
+<line x1="489.0" y1="184" x2="489.0" y2="218" stroke="#e3e5e7"/>
+<circle cx="489.0" cy="201.0" r="10" fill="#d73027"/>
+<line x1="607.0" y1="184" x2="607.0" y2="218" stroke="#e3e5e7"/>
+<circle cx="607.0" cy="201.0" r="10" fill="#d73027"/>
+<line x1="725.0" y1="184" x2="725.0" y2="218" stroke="#e3e5e7"/>
+<line x1="843.0" y1="184" x2="843.0" y2="218" stroke="#e3e5e7"/>
+<line x1="961.0" y1="184" x2="961.0" y2="218" stroke="#e3e5e7"/>
+<circle cx="961.0" cy="201.0" r="10" fill="#d73027"/>
+<line x1="1079.0" y1="184" x2="1079.0" y2="218" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="184" x2="1197.0" y2="218" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="184" x2="1315.0" y2="218" stroke="#e3e5e7"/>
+<circle cx="1315.0" cy="201.0" r="10" fill="#d73027"/>
+<line x1="1433.0" y1="184" x2="1433.0" y2="218" stroke="#e3e5e7"/>
+<circle cx="1433.0" cy="201.0" r="10" fill="#d73027"/>
+<line x1="1551.0" y1="184" x2="1551.0" y2="218" stroke="#e3e5e7"/>
+<circle cx="1551.0" cy="201.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<rect x="12" y="218" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="226" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="241" font-size="16" fill="#212529">Public Information Act requests</text>
+<line x1="489.0" y1="218" x2="489.0" y2="252" stroke="#e3e5e7"/>
+<circle cx="489.0" cy="235.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="607.0" y1="218" x2="607.0" y2="252" stroke="#e3e5e7"/>
+<line x1="725.0" y1="218" x2="725.0" y2="252" stroke="#e3e5e7"/>
+<line x1="843.0" y1="218" x2="843.0" y2="252" stroke="#e3e5e7"/>
+<line x1="961.0" y1="218" x2="961.0" y2="252" stroke="#e3e5e7"/>
+<circle cx="961.0" cy="235.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1079.0" y1="218" x2="1079.0" y2="252" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="218" x2="1197.0" y2="252" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="218" x2="1315.0" y2="252" stroke="#e3e5e7"/>
+<circle cx="1315.0" cy="235.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1433.0" y1="218" x2="1433.0" y2="252" stroke="#e3e5e7"/>
+<circle cx="1433.0" cy="235.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1551.0" y1="218" x2="1551.0" y2="252" stroke="#e3e5e7"/>
+<circle cx="1551.0" cy="235.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<rect x="24" y="260" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="54" y="275" font-size="16" fill="#212529">Harris County FindMyTowedCar.org</text>
+<line x1="489.0" y1="252" x2="489.0" y2="286" stroke="#e3e5e7"/>
+<circle cx="489.0" cy="269.0" r="10" fill="#dd8a00"/>
+<line x1="607.0" y1="252" x2="607.0" y2="286" stroke="#e3e5e7"/>
+<line x1="725.0" y1="252" x2="725.0" y2="286" stroke="#e3e5e7"/>
+<line x1="843.0" y1="252" x2="843.0" y2="286" stroke="#e3e5e7"/>
+<line x1="961.0" y1="252" x2="961.0" y2="286" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="252" x2="1079.0" y2="286" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="252" x2="1197.0" y2="286" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="252" x2="1315.0" y2="286" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="252" x2="1433.0" y2="286" stroke="#e3e5e7"/>
+<circle cx="1433.0" cy="269.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1551.0" y1="252" x2="1551.0" y2="286" stroke="#e3e5e7"/>
+<circle cx="1551.0" cy="269.0" r="10" fill="#dd8a00"/>
+<rect x="12" y="286" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="294" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="309" font-size="16" fill="#212529">Other agencies (airports, METRO, suburbs...)</text>
+<line x1="489.0" y1="286" x2="489.0" y2="320" stroke="#e3e5e7"/>
+<circle cx="489.0" cy="303.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="607.0" y1="286" x2="607.0" y2="320" stroke="#e3e5e7"/>
+<line x1="725.0" y1="286" x2="725.0" y2="320" stroke="#e3e5e7"/>
+<line x1="843.0" y1="286" x2="843.0" y2="320" stroke="#e3e5e7"/>
+<line x1="961.0" y1="286" x2="961.0" y2="320" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="286" x2="1079.0" y2="320" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="286" x2="1197.0" y2="320" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="286" x2="1315.0" y2="320" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="286" x2="1433.0" y2="320" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="286" x2="1551.0" y2="320" stroke="#e3e5e7"/>
+<circle cx="1551.0" cy="303.0" r="10" fill="#d73027"/>
+<rect x="24" y="328" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="343" font-size="16" fill="#212529">Tow and Go / H-GAC incidents</text>
+<line x1="489.0" y1="320" x2="489.0" y2="354" stroke="#e3e5e7"/>
+<line x1="607.0" y1="320" x2="607.0" y2="354" stroke="#e3e5e7"/>
+<line x1="725.0" y1="320" x2="725.0" y2="354" stroke="#e3e5e7"/>
+<line x1="843.0" y1="320" x2="843.0" y2="354" stroke="#e3e5e7"/>
+<line x1="961.0" y1="320" x2="961.0" y2="354" stroke="#e3e5e7"/>
+<circle cx="961.0" cy="337.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1079.0" y1="320" x2="1079.0" y2="354" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="320" x2="1197.0" y2="354" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="337.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1315.0" y1="320" x2="1315.0" y2="354" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="320" x2="1433.0" y2="354" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="320" x2="1551.0" y2="354" stroke="#e3e5e7"/>
+<circle cx="1551.0" cy="337.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<rect x="12" y="354" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="362" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="377" font-size="16" fill="#212529">Wrecker + lot records / tow platforms</text>
+<line x1="489.0" y1="354" x2="489.0" y2="388" stroke="#e3e5e7"/>
+<line x1="607.0" y1="354" x2="607.0" y2="388" stroke="#e3e5e7"/>
+<circle cx="607.0" cy="371.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="725.0" y1="354" x2="725.0" y2="388" stroke="#e3e5e7"/>
+<line x1="843.0" y1="354" x2="843.0" y2="388" stroke="#e3e5e7"/>
+<line x1="961.0" y1="354" x2="961.0" y2="388" stroke="#e3e5e7"/>
+<circle cx="961.0" cy="371.0" r="10" fill="#d73027"/>
+<line x1="1079.0" y1="354" x2="1079.0" y2="388" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="354" x2="1197.0" y2="388" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="354" x2="1315.0" y2="388" stroke="#e3e5e7"/>
+<circle cx="1315.0" cy="371.0" r="10" fill="#d73027"/>
+<line x1="1433.0" y1="354" x2="1433.0" y2="388" stroke="#e3e5e7"/>
+<circle cx="1433.0" cy="371.0" r="10" fill="#d73027"/>
+<line x1="1551.0" y1="354" x2="1551.0" y2="388" stroke="#e3e5e7"/>
+<rect x="24" y="396" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="54" y="411" font-size="16" fill="#212529">Auction lists</text>
+<line x1="489.0" y1="388" x2="489.0" y2="422" stroke="#e3e5e7"/>
+<line x1="607.0" y1="388" x2="607.0" y2="422" stroke="#e3e5e7"/>
+<line x1="725.0" y1="388" x2="725.0" y2="422" stroke="#e3e5e7"/>
+<line x1="843.0" y1="388" x2="843.0" y2="422" stroke="#e3e5e7"/>
+<line x1="961.0" y1="388" x2="961.0" y2="422" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="388" x2="1079.0" y2="422" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="388" x2="1197.0" y2="422" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="388" x2="1315.0" y2="422" stroke="#e3e5e7"/>
+<circle cx="1315.0" cy="405.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1433.0" y1="388" x2="1433.0" y2="422" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="388" x2="1551.0" y2="422" stroke="#e3e5e7"/>
+<rect x="12" y="422" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="430" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="54" y="445" font-size="16" fill="#212529">Complaints + tow hearings</text>
+<line x1="489.0" y1="422" x2="489.0" y2="456" stroke="#e3e5e7"/>
+<line x1="607.0" y1="422" x2="607.0" y2="456" stroke="#e3e5e7"/>
+<circle cx="607.0" cy="439.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="725.0" y1="422" x2="725.0" y2="456" stroke="#e3e5e7"/>
+<line x1="843.0" y1="422" x2="843.0" y2="456" stroke="#e3e5e7"/>
+<line x1="961.0" y1="422" x2="961.0" y2="456" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="422" x2="1079.0" y2="456" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="422" x2="1197.0" y2="456" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="422" x2="1315.0" y2="456" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="422" x2="1433.0" y2="456" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="422" x2="1551.0" y2="456" stroke="#e3e5e7"/>
+<rect x="24" y="464" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="479" font-size="16" fill="#212529">Crowdsourced owner reports</text>
+<line x1="489.0" y1="456" x2="489.0" y2="490" stroke="#e3e5e7"/>
+<line x1="607.0" y1="456" x2="607.0" y2="490" stroke="#e3e5e7"/>
+<line x1="725.0" y1="456" x2="725.0" y2="490" stroke="#e3e5e7"/>
+<line x1="843.0" y1="456" x2="843.0" y2="490" stroke="#e3e5e7"/>
+<line x1="961.0" y1="456" x2="961.0" y2="490" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="456" x2="1079.0" y2="490" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="456" x2="1197.0" y2="490" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="456" x2="1315.0" y2="490" stroke="#e3e5e7"/>
+<circle cx="1315.0" cy="473.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1433.0" y1="456" x2="1433.0" y2="490" stroke="#e3e5e7"/>
+<circle cx="1433.0" cy="473.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1551.0" y1="456" x2="1551.0" y2="490" stroke="#e3e5e7"/>
+<rect x="12" y="490" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="498" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="513" font-size="16" fill="#212529">TDLR licence registry (Socrata)</text>
+<line x1="489.0" y1="490" x2="489.0" y2="524" stroke="#e3e5e7"/>
+<line x1="607.0" y1="490" x2="607.0" y2="524" stroke="#e3e5e7"/>
+<circle cx="607.0" cy="507.0" r="10" fill="#1a9850"/>
+<line x1="725.0" y1="490" x2="725.0" y2="524" stroke="#e3e5e7"/>
+<line x1="843.0" y1="490" x2="843.0" y2="524" stroke="#e3e5e7"/>
+<line x1="961.0" y1="490" x2="961.0" y2="524" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="490" x2="1079.0" y2="524" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="490" x2="1197.0" y2="524" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="490" x2="1315.0" y2="524" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="490" x2="1433.0" y2="524" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="490" x2="1551.0" y2="524" stroke="#e3e5e7"/>
+<rect x="24" y="532" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="547" font-size="16" fill="#212529">Rate ordinances + fee schedules</text>
+<line x1="489.0" y1="524" x2="489.0" y2="558" stroke="#e3e5e7"/>
+<line x1="607.0" y1="524" x2="607.0" y2="558" stroke="#e3e5e7"/>
+<line x1="725.0" y1="524" x2="725.0" y2="558" stroke="#e3e5e7"/>
+<line x1="843.0" y1="524" x2="843.0" y2="558" stroke="#e3e5e7"/>
+<circle cx="843.0" cy="541.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="961.0" y1="524" x2="961.0" y2="558" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="524" x2="1079.0" y2="558" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="524" x2="1197.0" y2="558" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="524" x2="1315.0" y2="558" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="524" x2="1433.0" y2="558" stroke="#e3e5e7"/>
+<circle cx="1433.0" cy="541.0" r="10" fill="#1a9850"/>
+<line x1="1551.0" y1="524" x2="1551.0" y2="558" stroke="#e3e5e7"/>
+<rect x="12" y="558" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="566" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="54" y="581" font-size="16" fill="#212529">Comptroller / Secretary of State entities</text>
+<line x1="489.0" y1="558" x2="489.0" y2="592" stroke="#e3e5e7"/>
+<line x1="607.0" y1="558" x2="607.0" y2="592" stroke="#e3e5e7"/>
+<circle cx="607.0" cy="575.0" r="10" fill="#dd8a00"/>
+<line x1="725.0" y1="558" x2="725.0" y2="592" stroke="#e3e5e7"/>
+<line x1="843.0" y1="558" x2="843.0" y2="592" stroke="#e3e5e7"/>
+<line x1="961.0" y1="558" x2="961.0" y2="592" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="558" x2="1079.0" y2="592" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="558" x2="1197.0" y2="592" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="558" x2="1315.0" y2="592" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="558" x2="1433.0" y2="592" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="558" x2="1551.0" y2="592" stroke="#e3e5e7"/>
+<rect x="24" y="600" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="615" font-size="16" fill="#212529">Places APIs / OpenStreetMap POI</text>
+<line x1="489.0" y1="592" x2="489.0" y2="626" stroke="#e3e5e7"/>
+<line x1="607.0" y1="592" x2="607.0" y2="626" stroke="#e3e5e7"/>
+<circle cx="607.0" cy="609.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="725.0" y1="592" x2="725.0" y2="626" stroke="#e3e5e7"/>
+<circle cx="725.0" cy="609.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="843.0" y1="592" x2="843.0" y2="626" stroke="#e3e5e7"/>
+<line x1="961.0" y1="592" x2="961.0" y2="626" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="592" x2="1079.0" y2="626" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="592" x2="1197.0" y2="626" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="592" x2="1315.0" y2="626" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="592" x2="1433.0" y2="626" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="592" x2="1551.0" y2="626" stroke="#e3e5e7"/>
+<rect x="12" y="626" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="634" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="649" font-size="16" fill="#212529">HCAD parcels</text>
+<line x1="489.0" y1="626" x2="489.0" y2="660" stroke="#e3e5e7"/>
+<line x1="607.0" y1="626" x2="607.0" y2="660" stroke="#e3e5e7"/>
+<line x1="725.0" y1="626" x2="725.0" y2="660" stroke="#e3e5e7"/>
+<circle cx="725.0" cy="643.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="843.0" y1="626" x2="843.0" y2="660" stroke="#e3e5e7"/>
+<circle cx="843.0" cy="643.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="961.0" y1="626" x2="961.0" y2="660" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="626" x2="1079.0" y2="660" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="626" x2="1197.0" y2="660" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="626" x2="1315.0" y2="660" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="626" x2="1433.0" y2="660" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="626" x2="1551.0" y2="660" stroke="#e3e5e7"/>
+<rect x="24" y="668" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="683" font-size="16" fill="#212529">City + County GIS boundaries</text>
+<line x1="489.0" y1="660" x2="489.0" y2="694" stroke="#e3e5e7"/>
+<line x1="607.0" y1="660" x2="607.0" y2="694" stroke="#e3e5e7"/>
+<line x1="725.0" y1="660" x2="725.0" y2="694" stroke="#e3e5e7"/>
+<circle cx="725.0" cy="677.0" r="10" fill="#1a9850"/>
+<line x1="843.0" y1="660" x2="843.0" y2="694" stroke="#e3e5e7"/>
+<line x1="961.0" y1="660" x2="961.0" y2="694" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="660" x2="1079.0" y2="694" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="660" x2="1197.0" y2="694" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="660" x2="1315.0" y2="694" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="660" x2="1433.0" y2="694" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="660" x2="1551.0" y2="694" stroke="#e3e5e7"/>
+<rect x="12" y="694" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="702" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="717" font-size="16" fill="#212529">Census TIGER / ACS</text>
+<line x1="489.0" y1="694" x2="489.0" y2="728" stroke="#e3e5e7"/>
+<line x1="607.0" y1="694" x2="607.0" y2="728" stroke="#e3e5e7"/>
+<line x1="725.0" y1="694" x2="725.0" y2="728" stroke="#e3e5e7"/>
+<circle cx="725.0" cy="711.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="843.0" y1="694" x2="843.0" y2="728" stroke="#e3e5e7"/>
+<line x1="961.0" y1="694" x2="961.0" y2="728" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="694" x2="1079.0" y2="728" stroke="#e3e5e7"/>
+<circle cx="1079.0" cy="711.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="1197.0" y1="694" x2="1197.0" y2="728" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="711.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="1315.0" y1="694" x2="1315.0" y2="728" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="694" x2="1433.0" y2="728" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="694" x2="1551.0" y2="728" stroke="#e3e5e7"/>
+<rect x="24" y="736" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="751" font-size="16" fill="#212529">Geocoders (Census, OSM, commercial)</text>
+<line x1="489.0" y1="728" x2="489.0" y2="762" stroke="#e3e5e7"/>
+<line x1="607.0" y1="728" x2="607.0" y2="762" stroke="#e3e5e7"/>
+<line x1="725.0" y1="728" x2="725.0" y2="762" stroke="#e3e5e7"/>
+<circle cx="725.0" cy="745.0" r="10" fill="#1a9850"/>
+<line x1="843.0" y1="728" x2="843.0" y2="762" stroke="#e3e5e7"/>
+<circle cx="843.0" cy="745.0" r="10" fill="#1a9850"/>
+<line x1="961.0" y1="728" x2="961.0" y2="762" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="728" x2="1079.0" y2="762" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="728" x2="1197.0" y2="762" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="728" x2="1315.0" y2="762" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="728" x2="1433.0" y2="762" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="728" x2="1551.0" y2="762" stroke="#e3e5e7"/>
+<rect x="12" y="762" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="770" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="785" font-size="16" fill="#212529">Routing (OSRM, commercial)</text>
+<line x1="489.0" y1="762" x2="489.0" y2="796" stroke="#e3e5e7"/>
+<line x1="607.0" y1="762" x2="607.0" y2="796" stroke="#e3e5e7"/>
+<line x1="725.0" y1="762" x2="725.0" y2="796" stroke="#e3e5e7"/>
+<line x1="843.0" y1="762" x2="843.0" y2="796" stroke="#e3e5e7"/>
+<circle cx="843.0" cy="779.0" r="10" fill="#1a9850"/>
+<line x1="961.0" y1="762" x2="961.0" y2="796" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="762" x2="1079.0" y2="796" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="762" x2="1197.0" y2="796" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="762" x2="1315.0" y2="796" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="762" x2="1433.0" y2="796" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="762" x2="1551.0" y2="796" stroke="#e3e5e7"/>
+<rect x="24" y="804" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="819" font-size="16" fill="#212529">NHTSA vPIC VIN decoder</text>
+<line x1="489.0" y1="796" x2="489.0" y2="830" stroke="#e3e5e7"/>
+<line x1="607.0" y1="796" x2="607.0" y2="830" stroke="#e3e5e7"/>
+<line x1="725.0" y1="796" x2="725.0" y2="830" stroke="#e3e5e7"/>
+<line x1="843.0" y1="796" x2="843.0" y2="830" stroke="#e3e5e7"/>
+<line x1="961.0" y1="796" x2="961.0" y2="830" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="796" x2="1079.0" y2="830" stroke="#e3e5e7"/>
+<circle cx="1079.0" cy="813.0" r="10" fill="#1a9850"/>
+<line x1="1197.0" y1="796" x2="1197.0" y2="830" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="796" x2="1315.0" y2="830" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="796" x2="1433.0" y2="830" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="796" x2="1551.0" y2="830" stroke="#e3e5e7"/>
+<rect x="12" y="830" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="838" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="853" font-size="16" fill="#212529">Vehicles on the road (VIO / registrations)</text>
+<line x1="489.0" y1="830" x2="489.0" y2="864" stroke="#e3e5e7"/>
+<line x1="607.0" y1="830" x2="607.0" y2="864" stroke="#e3e5e7"/>
+<line x1="725.0" y1="830" x2="725.0" y2="864" stroke="#e3e5e7"/>
+<line x1="843.0" y1="830" x2="843.0" y2="864" stroke="#e3e5e7"/>
+<line x1="961.0" y1="830" x2="961.0" y2="864" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="830" x2="1079.0" y2="864" stroke="#e3e5e7"/>
+<circle cx="1079.0" cy="847.0" r="10" fill="#d73027"/>
+<line x1="1197.0" y1="830" x2="1197.0" y2="864" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="830" x2="1315.0" y2="864" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="830" x2="1433.0" y2="864" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="830" x2="1551.0" y2="864" stroke="#e3e5e7"/>
+<rect x="24" y="872" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="887" font-size="16" fill="#212529">NICB / NMVTIS / VIN history</text>
+<line x1="489.0" y1="864" x2="489.0" y2="898" stroke="#e3e5e7"/>
+<line x1="607.0" y1="864" x2="607.0" y2="898" stroke="#e3e5e7"/>
+<line x1="725.0" y1="864" x2="725.0" y2="898" stroke="#e3e5e7"/>
+<line x1="843.0" y1="864" x2="843.0" y2="898" stroke="#e3e5e7"/>
+<line x1="961.0" y1="864" x2="961.0" y2="898" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="864" x2="1079.0" y2="898" stroke="#e3e5e7"/>
+<circle cx="1079.0" cy="881.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1197.0" y1="864" x2="1197.0" y2="898" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="864" x2="1315.0" y2="898" stroke="#e3e5e7"/>
+<circle cx="1315.0" cy="881.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1433.0" y1="864" x2="1433.0" y2="898" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="864" x2="1551.0" y2="898" stroke="#e3e5e7"/>
+<rect x="12" y="898" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="906" width="18" height="18" rx="4" fill="#d73027"/>
+<text x="54" y="921" font-size="16" fill="#212529">TxDMV title + registration</text>
+<line x1="489.0" y1="898" x2="489.0" y2="932" stroke="#e3e5e7"/>
+<line x1="607.0" y1="898" x2="607.0" y2="932" stroke="#e3e5e7"/>
+<line x1="725.0" y1="898" x2="725.0" y2="932" stroke="#e3e5e7"/>
+<line x1="843.0" y1="898" x2="843.0" y2="932" stroke="#e3e5e7"/>
+<line x1="961.0" y1="898" x2="961.0" y2="932" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="898" x2="1079.0" y2="932" stroke="#e3e5e7"/>
+<circle cx="1079.0" cy="915.0" r="9" fill="#ffffff" stroke="#d73027" stroke-width="4"/>
+<line x1="1197.0" y1="898" x2="1197.0" y2="932" stroke="#e3e5e7"/>
+<line x1="1315.0" y1="898" x2="1315.0" y2="932" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="898" x2="1433.0" y2="932" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="898" x2="1551.0" y2="932" stroke="#e3e5e7"/>
+<rect x="24" y="940" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="955" font-size="16" fill="#212529">Weather (NOAA, IEM, Open-Meteo)</text>
+<line x1="489.0" y1="932" x2="489.0" y2="966" stroke="#e3e5e7"/>
+<line x1="607.0" y1="932" x2="607.0" y2="966" stroke="#e3e5e7"/>
+<line x1="725.0" y1="932" x2="725.0" y2="966" stroke="#e3e5e7"/>
+<line x1="843.0" y1="932" x2="843.0" y2="966" stroke="#e3e5e7"/>
+<line x1="961.0" y1="932" x2="961.0" y2="966" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="932" x2="1079.0" y2="966" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="932" x2="1197.0" y2="966" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="949.0" r="10" fill="#1a9850"/>
+<line x1="1315.0" y1="932" x2="1315.0" y2="966" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="932" x2="1433.0" y2="966" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="932" x2="1551.0" y2="966" stroke="#e3e5e7"/>
+<rect x="12" y="966" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="974" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="989" font-size="16" fill="#212529">Flood gauges + floodplain</text>
+<line x1="489.0" y1="966" x2="489.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="607.0" y1="966" x2="607.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="725.0" y1="966" x2="725.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="843.0" y1="966" x2="843.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="961.0" y1="966" x2="961.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="966" x2="1079.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="966" x2="1197.0" y2="1000" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="983.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="1315.0" y1="966" x2="1315.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="966" x2="1433.0" y2="1000" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="966" x2="1551.0" y2="1000" stroke="#e3e5e7"/>
+<rect x="24" y="1008" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="54" y="1023" font-size="16" fill="#212529">Houston TranStar feeds</text>
+<line x1="489.0" y1="1000" x2="489.0" y2="1034" stroke="#e3e5e7"/>
+<line x1="607.0" y1="1000" x2="607.0" y2="1034" stroke="#e3e5e7"/>
+<line x1="725.0" y1="1000" x2="725.0" y2="1034" stroke="#e3e5e7"/>
+<line x1="843.0" y1="1000" x2="843.0" y2="1034" stroke="#e3e5e7"/>
+<line x1="961.0" y1="1000" x2="961.0" y2="1034" stroke="#e3e5e7"/>
+<circle cx="961.0" cy="1017.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1079.0" y1="1000" x2="1079.0" y2="1034" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="1000" x2="1197.0" y2="1034" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="1017.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1315.0" y1="1000" x2="1315.0" y2="1034" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="1000" x2="1433.0" y2="1034" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="1000" x2="1551.0" y2="1034" stroke="#e3e5e7"/>
+<rect x="12" y="1034" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="1042" width="18" height="18" rx="4" fill="#dd8a00"/>
+<text x="54" y="1057" font-size="16" fill="#212529">TxDOT CRIS crashes</text>
+<line x1="489.0" y1="1034" x2="489.0" y2="1068" stroke="#e3e5e7"/>
+<line x1="607.0" y1="1034" x2="607.0" y2="1068" stroke="#e3e5e7"/>
+<line x1="725.0" y1="1034" x2="725.0" y2="1068" stroke="#e3e5e7"/>
+<line x1="843.0" y1="1034" x2="843.0" y2="1068" stroke="#e3e5e7"/>
+<line x1="961.0" y1="1034" x2="961.0" y2="1068" stroke="#e3e5e7"/>
+<circle cx="961.0" cy="1051.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1079.0" y1="1034" x2="1079.0" y2="1068" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="1034" x2="1197.0" y2="1068" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="1051.0" r="9" fill="#ffffff" stroke="#dd8a00" stroke-width="4"/>
+<line x1="1315.0" y1="1034" x2="1315.0" y2="1068" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="1034" x2="1433.0" y2="1068" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="1034" x2="1551.0" y2="1068" stroke="#e3e5e7"/>
+<rect x="24" y="1076" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="1091" font-size="16" fill="#212529">HPD crime / 311 / parking citations</text>
+<line x1="489.0" y1="1068" x2="489.0" y2="1102" stroke="#e3e5e7"/>
+<line x1="607.0" y1="1068" x2="607.0" y2="1102" stroke="#e3e5e7"/>
+<line x1="725.0" y1="1068" x2="725.0" y2="1102" stroke="#e3e5e7"/>
+<circle cx="725.0" cy="1085.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="843.0" y1="1068" x2="843.0" y2="1102" stroke="#e3e5e7"/>
+<line x1="961.0" y1="1068" x2="961.0" y2="1102" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="1068" x2="1079.0" y2="1102" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="1068" x2="1197.0" y2="1102" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="1085.0" r="9" fill="#ffffff" stroke="#1a9850" stroke-width="4"/>
+<line x1="1315.0" y1="1068" x2="1315.0" y2="1102" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="1068" x2="1433.0" y2="1102" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="1068" x2="1551.0" y2="1102" stroke="#e3e5e7"/>
+<rect x="12" y="1102" width="1616" height="34" fill="#f4f5f6"/>
+<rect x="24" y="1110" width="18" height="18" rx="4" fill="#1a9850"/>
+<text x="54" y="1125" font-size="16" fill="#212529">Calendar + events</text>
+<line x1="489.0" y1="1102" x2="489.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="607.0" y1="1102" x2="607.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="725.0" y1="1102" x2="725.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="843.0" y1="1102" x2="843.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="961.0" y1="1102" x2="961.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="1079.0" y1="1102" x2="1079.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="1197.0" y1="1102" x2="1197.0" y2="1136" stroke="#e3e5e7"/>
+<circle cx="1197.0" cy="1119.0" r="10" fill="#1a9850"/>
+<line x1="1315.0" y1="1102" x2="1315.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="1433.0" y1="1102" x2="1433.0" y2="1136" stroke="#e3e5e7"/>
+<line x1="1551.0" y1="1102" x2="1551.0" y2="1136" stroke="#e3e5e7"/>
+<text x="24" y="1198" font-size="15" fill="#555555">Easy: documented API or file. Medium: undocumented endpoint, scrape, or PDF. Hard: negotiation, records requests, restricted access, or per-record pricing.</text>
+</svg>

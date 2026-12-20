@@ -1,0 +1,138 @@
+# Data sources
+
+Every place OpenTow could get data, checked Dec 20, 2026. Nothing is
+ruled out yet. The point is to see what each source costs, how hard it
+is to pull on a schedule, and which measures and breakdowns in
+[metrics.md](metrics.md) it feeds.
+
+Difficulty means difficulty of getting the data repeatedly, not once:
+
+- **Easy** (green): documented API or file download. A scheduled job
+  can pull it.
+- **Medium** (amber): undocumented endpoint, scrape, or PDF parsing.
+  It works until the site changes.
+- **Hard** (red): negotiation, records requests, restricted access, or
+  per-record pricing that does not scale.
+
+Cost is as of Dec 20, 2026. "Unknown" means no public price was found.
+
+![Map of data sources to metrics, coloured by difficulty](data-sources-map.svg)
+
+Filled dots feed a measure directly. Hollow dots are partial or
+context only. The map groups some sources that the tables below list
+separately.
+
+## Core tow events
+
+The Tow itself. Every measure needs this, and it is where the hard
+sources are.
+
+| Source | Feeds | Cost | Difficulty |
+|---|---|---|---|
+| FindMyTowedCar.com / GovTow public search (current source) | Tow count; company and lot; pickup place as text; model year; time in storage in part | Free | Medium. Scheduled pulls are proven possible from the September 2025 samples, but the endpoint is undocumented, with no published terms, rate limit, or stability promise. Completeness rests on the source's own record count. |
+| GovTow / UR International direct feed | Tow count; Tow Type; time in storage; actual charges; definitions for Status and Disposition | Unknown, contract only | Hard to get, easy to run if they provide an API, file export, or scheduled report. GovTow covers dispatch through retrieval or auction for agency customers, with citizen portals and claimed CAD/RMS integrations. No public developer API or pricing found. |
+| HPD Auto Dealers Detail direct export | Same as GovTow, plus history older than 30 days and code tables | Unknown; free if they agree, or staff-time charges | Hard. No public bulk dataset or developer API found. |
+| Texas Public Information Act requests | Historical backfill; Tow Type, release, and charge fields if they exist; contracts; complaint logs; rotation lists | Often free or low for electronic records. Allowable charges include $15/hour labor and $28.50/hour programming, with an itemised estimate required over $40 | Hard for scheduling. Texas has no standing-request right, so recurring data means repeat requests. Good for one-time backfill and definitions, poor as a daily pipeline. |
+| FindMyTowedCar.org, Harris County Sheriff | Tow count beyond HPD scope; approximate fees | Free | Medium. Launched Nov 3, 2025 for unincorporated Harris County, searchable by plate, VIN, or date and location. Listings come down once the vehicle is released, so its lifecycle differs from the Houston site. Adding it changes the scope, so counts would need a jurisdiction split. |
+| Other agencies, one by one: Municipal Courts, Houston Airport System, METRO Police, HISD Police, constable precincts, TxDPS, incorporated suburbs | Tow count beyond HPD scope | Free lookups where they exist, otherwise records-request cost | Hard. No common API. Several appear to have no public tow search at all. This is the only route to anything near "all Houston-area tows." |
+| Houston Tow and Go / H-GAC incident data | Freeway clearance context; spike explanations | Unknown; likely free through H-GAC, TxDOT, or a records request | Hard to get. H-GAC manages the program and holds a multi-year incident dataset used in its own analysis. No public download found. A different population from storage-lot tows. |
+| Wrecker companies and storage lots directly | Tow Type; time in storage; actual charges; which vehicles a lot can take | Unknown, per operator | Hard. Coverage would be partial and self-selected, and every operator's system differs. |
+| Tow-management platforms: Towbook, Autura TOPS and Dispatch Anywhere, AutoReturn | Same as operator records, in one system per operator | Quote only | Hard. Access belongs to the operator or agency customer. These hold police, private-property, and motor-club calls, impound inventory, charges, holds, releases, and auctions. |
+| Motor clubs, insurers, lenders and repossession | Consent and repo tows | Commercial contract, unknown | Hard, heavily restricted. A different domain from non-consent tows. |
+| Auction lists: HPD, Harris County Sheriff, GovTow auction platform | Disposition for unclaimed vehicles; the far end of time in storage | Free to read | Medium. PDFs and pages that change per sale. Needs parsing and matching back to tows without publishing VINs or plates. |
+| Complaints and tow hearings: TDLR, HPD Auto Dealers, Justice Court filings | Company and lot quality context | Free for published statistics; records-request cost for case records | Medium for published PDFs, hard for case records. |
+| Crowdsourced reports from owners | Actual amount paid; actual time to release | Hosting only | Easy to collect, hard to trust. Biased and sparse. |
+| Scraping services and aggregators | Whatever the underlying public page shows | Usage based, usually small | Easy to connect, medium to trust. Their breakage and terms risk become OpenTow's, with no completeness promise. |
+| Wayback Machine | Historical snapshots of public pages | Free | Medium. Coverage is whatever was crawled. Spot history, not a series. |
+
+## Wrecker company and storage lot reference data
+
+Name matching, shared ownership, and lot identity. Lot Concentration
+waits on this.
+
+| Source | Feeds | Cost | Difficulty |
+|---|---|---|---|
+| TDLR licence registry, Texas Open Data (Socrata) | Company and lot identity, address, phone, licence status and expiry; owner names for shared-ownership links | Free | Easy. A queryable API, unlike TDLR's form-only tow and storage lookup. |
+| TDLR tow and storage lookup, filed fee schedules | Certificate status; non-consent fee schedules by company | Free | Medium. Form search, no public API found. |
+| City of Houston and Harris County rate ordinances, Motorist Bill of Rights | Maximum storage fees; tow-rate context for Extra Haul | Free PDFs | Easy to medium. Scrape or enter by hand when rates change. |
+| Texas Comptroller taxable-entity data | Legal entity identity and status; alias resolution | Free | Easy. Open data and a public API. |
+| Texas Secretary of State filings (SOSPortal) | Formation, registered agent, filing history; ownership links | $1 per search; bulk register about $1,350 | Medium to hard. No official public API. |
+| Google Places, Yelp, Foursquare | Lot and wrecker hours, phone, website, ratings | Google search $32 per 1,000 calls after 5,000 free a month, with no caching except place IDs. Yelp from $229 a month, 24-hour cache limit | Easy to connect. The limit is storage terms, not the connection. |
+| OpenStreetMap points of interest | Lot and wrecker locations, parking areas | Free, ODbL | Easy to medium. Coverage of storage lots is uneven. |
+| Harris County Appraisal District parcels | Parcel and land use for lots and pickup places; property size for pickup-place fairness | Free | Easy to medium. Large files on appraisal cycles, or ArcGIS services. |
+
+## Geography
+
+Pickup place, Area, and Extra Haul all wait on locating places.
+
+| Source | Feeds | Cost | Difficulty |
+|---|---|---|---|
+| City of Houston GIS open data | Super Neighborhood boundaries for Area; council districts; ZIP codes; police beats | Free | Easy. GeoJSON, CSV, and ArcGIS REST. Pull when boundaries change. |
+| Harris County GIS and H-GAC regional GIS | Precincts, municipal boundaries, watersheds | Free | Easy to medium. Layer quality and vintage vary. |
+| Census TIGER/Line, TIGERweb, ACS | Tract and block-group boundaries; population denominators | Free | Easy. TIGERweb needs no key; ACS uses a free API key. Annual refresh. |
+| Census Geocoder | Pickup-place and lot coordinates, plus census geography | Free, no key, batches up to 10,000 addresses | Easy. Coordinates are interpolated along street segments, not rooftop. Match quality on messy tow addresses is untested. |
+| OpenStreetMap Nominatim | Geocoding; place and road context | Free | Easy to connect, medium to hard at volume. The public instance allows 1 request a second per application and throttles recurring bulk work to 4 requests a minute. Heavy use means self-hosting. |
+| Commercial geocoders: Geocodio, Mapbox, HERE, Google, Smarty, OpenCage, Geoapify | Geocoding, some with rooftop accuracy | Geocodio $1 per 1,000 after 2,500 free a day. Mapbox permanent storage $5 per 1,000. Google $5 per 1,000 after 10,000 free a month, with storage limits | Easy. At hundreds of tows a day, free tiers may cover it. Whether terms allow storing results permanently is the deciding question. |
+| Address validation: USPS, Smarty, Melissa | Standardised addresses before geocoding | Subscription; Smarty rooftop plans from about $125 a month | Easy. Only worth it if address quality blocks geocoding. |
+| Routing: OSRM, OpenRouteService, Mapbox Directions, Google Routes | Extra Haul distance from pickup place to lot, and to nearer lots | OSRM free if self-hosted. Commercial routing is per-request with free tiers | Easy to medium. Straight-line distance needs no source; road distance does. |
+
+## Vehicle data
+
+Vehicle breakdowns, and the denominator for "towed more."
+
+| Source | Feeds | Cost | Difficulty |
+|---|---|---|---|
+| NHTSA vPIC VIN decoder | Make and model from VIN, solving the source's numeric make code | Free, no key, batches of 50 VINs; standalone database for bulk | Easy. Cache by VIN. Decoded attributes may be published; VINs may not. |
+| GovTow site make list | Make-code mapping | Free | Medium. Scrape and check against observed codes. |
+| Vehicles on the road by model year: TxDMV registration aggregates, FHWA, S&P Global Mobility / Experian vehicles-in-operation | Denominator for vehicle mix | Public aggregates free; commercial vehicles-in-operation data is quote based | Medium to hard. Texas-level or national mix may not match Houston. |
+| NHTSA recalls and complaints, EPA fuel economy | Vehicle context by make, model, year | Free | Easy. Optional. |
+| NICB VINCheck | Stolen or salvage flag check | Free, about 5 lookups a day | Hard at volume. A spot check on what the stolen flag means, not a pipeline. |
+| NMVTIS through approved providers | Title brands, salvage and junk history, odometer | Single reports from about $9.99; bulk is quote based | Hard. Per-VIN pricing does not scale to every tow. A sample at most. |
+| Commercial VIN and plate APIs | Specs, history, plate-to-VIN for vehicles with no VIN | Per call or subscription, quote based for bulk | Easy to medium technically. Terms and accuracy vary. |
+| TxDMV title and registration records | Plate, VIN, owner, lien holder; registration status | Contract based, unknown | Hard. Restricted under the DPPA and Texas law to permitted uses, with an application and data-use agreement. Owner data is out of OpenTow's scope. |
+
+## Context
+
+Explains spikes and patterns. None of this creates tow counts.
+
+| Source | Feeds | Cost | Difficulty |
+|---|---|---|---|
+| Weather: NOAA NCEI and GHCN-Daily, Iowa Environmental Mesonet, Open-Meteo, commercial weather APIs | Weather breakdown, wet versus dry days | Free. NCEI needs a free token, 5 requests a second and 10,000 a day. Open-Meteo historical data is free for non-commercial use | Easy. Station choice and day boundary matter more than cost. |
+| Flood: Harris County Flood Control gauges, FEMA floodplain, USGS gauges | Flood-day spike explanations; flood-prone pickup areas | Free | Easy to medium. Live feeds are easier than historical archives. |
+| Houston TranStar feeds | Freeway incidents, lane closures, speeds; spike and Tow Type context | Free, live-feed access by contacting TranStar | Medium. XML, JSON, and RSS updated about once a minute. OpenTow would have to archive it to have history, and gaps in that archive could not be filled later. |
+| TxDOT CRIS crash data | Crash context for incident tows | Free public extracts after one-time registration; single crash reports $6 | Medium. Extract mechanics and reporting lag need checking. |
+| HPD monthly NIBRS crime data | Area context, stolen-vehicle context | Free | Easy to medium. Monthly spreadsheet by beat and block range. |
+| City of Houston 311 and parking citations | Parking-enforcement and complaint context for pickup places | Free | Easy to medium. The 311 layer is a moving subset, so history must be archived. Citations are a published dataset. |
+| Calendar and events: federal holidays, school calendars, sports and major events, road-work permits | Calendar breakdown; spike explanations | Free to low; event APIs have free tiers | Easy. The date dimension itself needs no source. |
+| Denominators: ACS population, LEHD jobs, TxDOT traffic counts | Rates per capita, per job, or per traffic volume instead of raw counts | Free | Easy, annual. |
+
+## What this adds up to
+
+Almost every enrichment source is free or close to it at OpenTow's
+volume, and most are easy scheduled pulls. The hard part is the tow
+event itself: a public search endpoint today, a vendor or agency
+agreement if that ever opens, and records requests for history and
+definitions. Two findings change the picture since the September 2025
+samples. Harris County now runs its own lookup with a different
+release rule, so it is not a drop-in second feed. Each measure that
+waits on outside data also waits on a different source. Lot
+Concentration needs ownership records. Extra Haul needs geocoding and
+routing. Area needs Super Neighborhood boundaries. Vehicle mix needs
+VIN decoding and a vehicles-on-the-road denominator. Weather needs a
+weather feed. Actual charges need operator or owner records that no
+public source publishes.
+
+## Sources
+
+Checked Dec 20, 2026. Harris County Sheriff towing page and the
+FindMyTowedCar.org launch notice; GovTow and UR International product
+material; Texas Public Information Act cost rules; TDLR licence data
+on Texas Open Data and TDLR consumer towing information; City of
+Houston GIS and open data; Census Geocoder, TIGERweb, and ACS;
+OpenStreetMap Nominatim usage policy; Geocodio, Mapbox, and Google
+geocoding pricing; NHTSA vPIC; NICB VINCheck; NMVTIS provider
+pricing; TxDMV record access rules; NOAA NCEI, Iowa Environmental
+Mesonet, and Open-Meteo; Houston TranStar data feeds; TxDOT CRIS;
+HPD monthly crime data; Houston 311 and parking citations; Texas
+Comptroller and Secretary of State entity data; Google Places and
+Yelp pricing.
