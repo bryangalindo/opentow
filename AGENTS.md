@@ -23,8 +23,7 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
 - Meaningful work gets a timestamped build-log entry in
   `site/index.html`, newest first.
 - Trunk-based development: one main branch, short-lived branches at
-  most, merge to main often. Production deploys from GitHub releases,
-  not from every push to main.
+  most, merge to main often.
 
 ## Verify
 
