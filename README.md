@@ -23,3 +23,5 @@ questions the data should answer, before any technical design.
   and evidence from the samples.
 - [Decisions](docs/decisions.md): every settled decision, and what is
   deferred.
+- [Roadmap](docs/roadmap.md): phases, gates, draft logical and physical
+  models, and open decisions.
