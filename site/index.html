@@ -44,7 +44,6 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 <body>
 <div class="container">
   <nav class="top">
-    <a href="/roadmap/">Roadmap</a>
     <a href="/logs/">Logs</a>
     <a href="https://github.com/bryangalindo/opentow">GitHub</a>
   </nav>
@@ -62,8 +61,8 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
         <li>Conceptual model and ubiquitous language settled first, before
         any technical work: a Tow is not a query result, Tow Time is unknown
         unless actually reported, and a Storage Lot is a Storage Lot.</li>
-        <li>Five measures settled: tow count, lot concentration, extra haul
-        distance, time in storage, and maximum storage fees.</li>
+        <li>Core metrics frozen: tows per day, tows by wrecker company and
+        storage lot, repeat-tow vehicles, data completeness.</li>
         <li>Geography, weather, and VIN-decoded vehicle mix are proposed,
         each gated on a source check before anything is published.</li>
       </ul>
@@ -77,14 +76,27 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
         <source src="assets/hero-animation.webm" type="video/webm">
         <source src="assets/hero-animation.mp4" type="video/mp4">
       </video>
-      <figcaption>Figure 1: A tow in progress</figcaption>
+      <figcaption>Figure 1: A tow, on its way to a storage lot</figcaption>
     </figure>
   </section>
 
 
   <footer>
-    <p>OpenTow is a work in progress.</p>
+    <p>OpenTow is a work in progress by
   </footer>
 </div>
+<script>
+  // Some browsers drop the loop attribute after a couple of plays;
+  // restart manually so the hero animation loops continuously.
+  var heroVideo = document.getElementById('hero-video');
+  heroVideo.loop = true;
+  heroVideo.addEventListener('ended', function () {
+    heroVideo.currentTime = 0;
+    heroVideo.play();
+  });
+  setInterval(function () {
+    if (heroVideo.paused && !document.hidden) heroVideo.play();
+  }, 2000);
+</script>
 </body>
 </html>
