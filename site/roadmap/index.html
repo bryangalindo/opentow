@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTow roadmap</title>
+<meta name="description" content="Houston's first towing dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenTow — Houston towing data">
+<meta property="og:description" content="Houston's first towing dashboard.">
+<meta property="og:image" content="/assets/hero-poster.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#212529;
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.container{max-width:1140px;margin:0 auto;padding:24px}
+.top{display:flex;justify-content:flex-end;gap:18px;padding:8px 0}
+.top a{color:#000;text-decoration:none;font-weight:600}
+ul{margin:0;padding-left:22px}
+li{margin:6px 0}
+a{color:#000;text-decoration:underline}
+.log{max-width:760px;padding:24px 0 64px}
+.log h2{font-size:30px;margin:32px 0 4px}
+.log-note{color:#6c757d;margin:0 0 8px}
+article{border-top:1px solid #e5e5e5;padding:20px 0}
+.status{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6c757d;font-weight:700}
+.now .status{color:#000}
+article h3{margin:4px 0 6px;font-size:20px}
+article p{margin:0;max-width:42em}
+footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:15px}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="top">
+    <a href="/">OpenTow</a>
+    <a href="/logs/">Logs</a>
+    <a href="https://github.com/bryangalindo/opentow">GitHub</a>
+    <a href="https://bryangalindo.com">Bryan Galindo</a>
+  </nav>
+
+  <section class="log">
+    <h2>Roadmap</h2>
+    <p class="log-note">Where OpenTow is headed, in five phases. Updated
+    <time datetime="2026-12-20">December 20, 2026</time>.</p>
+
+    <article>
+      <span class="status">Done</span>
+      <h3>0 · Questions and conceptual model</h3>
+      <p>The questions, measures, and terms came first. OpenTow asks who tows
+      vehicles in Houston, from where, to which storage lots, and how
+      concentrated that is.</p>
+    </article>
+
+    <article class="now">
+      <span class="status">Now</span>
+      <h3>1 · Start daily capture</h3>
+      <p>GovTow lists a tow for about 30 days, so OpenTow has to capture it
+      every day and keep every capture. A missed day can't be recovered.
+      This phase ends after seven straight days of complete captures.</p>
+    </article>
+
+    <article>
+      <span class="status">Next</span>
+      <h3>2 · Thin slice</h3>
+      <p>One number from raw data to this site: tows by day and by storage
+      lot. It ends when the build passes and the September 2025 samples
+      count 345 tows.</p>
+    </article>
+
+    <article>
+      <span class="status">Later</span>
+      <h3>3 · Headline dashboard</h3>
+      <p>Tows by wrecker company and storage lot, and how many of a company's
+      tows go to one lot. Every number states its period and its scope:
+      HPD-reported tows in GovTow, never all tows in Houston.</p>
+    </article>
+
+    <article>
+      <span class="status">Ongoing</span>
+      <h3>4 · Grow</h3>
+      <p>Outside sources, added one at a time after a check: Super
+      Neighborhoods, distance to the nearest storage lot, vehicle make and
+      model, weather, and holidays. Some numbers also wait on history. Time
+      in storage needs about a month of captures, spike days about two
+      months, and seasons a full year.</p>
+    </article>
+
+    <p>The full plan, with data models and open decisions, is in
+    <a href="https://github.com/bryangalindo/opentow/blob/main/docs/roadmap.md">the
+    repo</a>.</p>
+  </section>
+
+  <footer>
+    <p>OpenTow is a work in progress by
+    <a href="https://bryangalindo.com">Bryan Galindo</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
