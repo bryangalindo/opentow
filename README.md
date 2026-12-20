@@ -1,6 +1,6 @@
 # OpenTow
 
-An attempt at Houston's first analytical dashboard on towing data.
+Houston's first analytical dashboard on towing data.
 
 OpenTow is built on data from Find My Towed Car, powered by GovTow, a
 service of the Houston Police Department's Auto Dealers Detail. That
@@ -16,10 +16,6 @@ questions the data should answer, before any technical design.
 
 ## Docs
 
-- [Conceptual data model](docs/conceptual-model.md): ubiquitous
-  language, entities and relationships, attributes.
-- [Metrics](docs/metrics.md): questions, measures, and breakdowns.
-- [Source](docs/source.md): GovTow scope rules, counting rules, unknowns,
-  and evidence from the samples.
-- [Decisions](docs/decisions.md): every settled decision, and what is
-  deferred.
+- [Conceptual data model](docs/conceptual-model.md) — ubiquitous
+  language, entities and relationships, metrics catalog, provenance and
+  counting rules, explicit unknowns, and the decision log.
