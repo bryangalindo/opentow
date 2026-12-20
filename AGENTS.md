@@ -57,6 +57,10 @@ speed, judgment for trivial tasks:
    own mess, match existing style.
 4. Goal-driven execution — define success criteria, loop until verified.
 
+Development is test-driven: write the failing test first (dbt tests
+for models, pytest for Python), then make it pass. A bug fix starts
+with a test that reproduces it.
+
 ## Lessons
 
 - Conceptual model before technical details. Staging/table talk during
