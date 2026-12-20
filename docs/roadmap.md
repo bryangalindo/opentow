@@ -11,6 +11,17 @@ Written Dec 20, 2026.
 Requirements and the conceptual model are done. There is no pipeline yet:
 no daily capture, no logical model, no dbt project, no dashboard.
 
+Checkpoint, Dec 20, 2026: a throwaway prototype pulled every free
+source in [data-sources.md](data-sources.md) into a local DuckDB, 13
+pulled, 4 partial, 30 skipped for contract, records-request, paid, or
+restricted reasons. The puller is in `prototype/` and the doc records
+how each source was pulled. It is not the pipeline and its outputs
+stay local, because they contain real plates and VINs. GovTow's
+search ordering shifts between requests, so capture needs repeat
+passes unioned on distinct Towing_Ids. The TDLR registry has no
+storage facilities and almost no addresses, and Harris County's
+lookup sits behind a captcha. Pick up at section 6.
+
 The critical path is the daily capture of GovTow. The source lists a tow
 for about 30 days, so a day that goes uncaptured is lost for good. Seasons,
 Spikes, and Time in storage all need history that nobody has collected yet.
@@ -145,11 +156,17 @@ measures are plain mart tables with no semantic layer.
   where its archive is (decision 1).
 - [ ] Write the capture design (technical-design.md §1) and settle the
   raw archive location and the capture runner (decisions 2 and 3).
-- [ ] Probe the GovTow search API from the chosen runner: IP blocks, rate
-  limits, page size, and the `recordcount` field.
+- [ ] Probe the GovTow search API from the chosen runner for IP blocks
+  and rate limits. Page size and `recordcount` are answered. Use
+  pageSize 20, the site default. Ordering is unstable between
+  requests, so one pass over the pages missed about a fifth of the
+  tows on Dec 20, 2026 (607 distinct of 769), and three passes
+  unioned to 758.
 - [ ] Write the capture script test-first with pytest. It saves each
-  day's response as received, plus a manifest comparing records received
-  with the source's record count.
+  day's response as received, repeats passes until the distinct
+  Towing_Id count stops growing, and writes a manifest comparing
+  distinct Towing_Ids captured with the source's record count. Rows
+  received is not a completeness measure.
 - [ ] Schedule it daily, with an alert when a day is missed or incomplete.
 - [ ] Write `docs/logical-model.md` from section 3 and log its decisions.
 - [ ] Scaffold dbt with DuckDB over `data/samples`. First failing tests:
