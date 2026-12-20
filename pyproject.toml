@@ -2,12 +2,12 @@
 name = "opentow"
 version = "0.1.0"
 description = "Houston towing data: conceptual model and analytical dashboard"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = []
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
