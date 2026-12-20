@@ -111,7 +111,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
       <time datetime="2026-12-20">December 20, 2026</time>
       <h2>Pulling every source we could</h2>
       <p>I built a throwaway prototype that pulls every free source in
-      the data-source list into DuckDB: 13 pulled, 4 partial, 30 that
+      the <a href="https://github.com/bryangalindo/opentow/blob/main/docs/data-sources.md">data-source list</a> into DuckDB: 13 pulled, 4 partial, 30 that
       need a contract, a records request, or money. GovTow's search
       ordering shifts between requests, so one pass over its pages
       missed about a fifth of the tows; repeat
@@ -121,7 +121,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
       almost no addresses, so it does not solve lot identity. And
       Harris County's lookup sits behind a captcha. The doc now
       records how each source was pulled, and the puller is in the
-      repo under prototype/. Its outputs stay local, because they
+      repo under <a href="https://github.com/bryangalindo/opentow/tree/main/prototype">prototype/</a>. Its outputs stay local, because they
       contain real plates and VINs.</p>
     </article>
     <article>
@@ -134,7 +134,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
       records, boundaries and geocoders, VIN decoding, weather, crashes,
       and the rest. Each one is priced, rated for how hard it is to pull
       on a schedule, and mapped to the measures it feeds, with a colour
-      map in the repo docs. The enrichment sources are mostly free and
+      map in the <a href="https://github.com/bryangalindo/opentow/blob/main/docs/data-sources.md">repo docs</a>. The enrichment sources are mostly free and
       easy to pull. The tow event itself is the hard part.
       Harris County's lookup also removes vehicles once they are
       released, so it is not a drop-in second feed.</p>
@@ -151,13 +151,13 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
       and a missed day can't be recovered. The four phases still ahead are
       daily capture, a thin slice that takes one number all the way to this
       site, a headline dashboard, and then a backlog of outside sources and
-      measures that need history. The repo has the full plan, with draft
+      measures that need history. The repo has the <a href="https://github.com/bryangalindo/opentow/blob/main/docs/roadmap.md">full plan</a>, with draft
       data models and four open decisions, and there's a short version on
-      the new roadmap page.</p>
+      the new <a href="/roadmap/">roadmap page</a>.</p>
       <p>Later I added technical design to the roadmap. Each build phase now
       opens with a short design before any code: capture and storage for
       phase 1, data and dbt for phase 2, the site for phase 3. They share
-      one technical design doc in the repo, which grows a section per
+      one <a href="https://github.com/bryangalindo/opentow/blob/main/docs/technical-design.md">technical design doc</a> in the repo, which grows a section per
       phase. Lesson learned: I should have started with the roadmap and
       technical design, before the conceptual model.</p>
     </article>
@@ -165,7 +165,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
       <h2>Repo tooling, redacted samples, Python 3.14</h2>
-      <p>I set up the repo's working rules and tooling. AGENTS.md is the
+      <p>I set up the repo's working rules and tooling. <a href="https://github.com/bryangalindo/opentow/blob/main/AGENTS.md">AGENTS.md</a> is the
       canonical agent file and CLAUDE.md just points to it. The rules cover
       domain-driven design, test-driven development, trunk-based development,
       and a humanizer pass on all prose. Pre-commit hooks run ruff and
@@ -173,8 +173,8 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
       the original private repo and redacted the identifiers, so repeat tows
       can still be studied without publishing real VINs or plates. Python is
       pinned to 3.14, which current Airflow and dbt both support. I also
-      copied a source-schema file over, then dropped it. The samples and
-      conceptual model already carry that evidence.</p>
+      copied a source-schema file over, then dropped it. The <a href="https://github.com/bryangalindo/opentow/tree/main/data/samples/govtow">samples</a> and
+      <a href="https://github.com/bryangalindo/opentow/blob/main/docs/conceptual-model.md">conceptual model</a> already carry that evidence.</p>
     </article>
 
     <article>
@@ -184,7 +184,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
       tow date and time, Storage Lot as the one term, vehicle identity,
       Storage Stay as a concept, owner out of scope, core metrics frozen,
       attributes by concept. Snapshot was removed from the domain model and
-      kept as a provenance note. The model is published in the repo with a
+      kept as a provenance note. The model is <a href="https://github.com/bryangalindo/opentow/blob/main/docs/conceptual-model.md">published in the repo</a> with a
       Mermaid diagram, and this page went up.</p>
     </article>
 
