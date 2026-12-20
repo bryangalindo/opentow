@@ -33,26 +33,26 @@ flowchart TD
     P3["3 · Headline dashboard"]
     P4["4 · Grow"]
     P0 -->|conceptual model settled| P1
-    P1 -->|7 days captured, manifests complete| P2
-    P2 -->|dbt build green, samples give 345 Tows| P3
-    P3 -->|Period and scope on every number, privacy check| P4
+    P1 -->|capture design written, 7 days captured| P2
+    P2 -->|data design written, dbt build green, 345 Tows| P3
+    P3 -->|site design written, Period and scope shown, privacy check| P4
 ```
 
 | Phase | Status | Deliverables | Exit criteria |
 |---|---|---|---|
 | 0 · Questions and conceptual model | Done | conceptual-model.md, metrics.md, source.md, decisions.md | Conceptual model settled |
-| 1 · Start daily capture | Not started | Capture script with pytest, private raw archive, daily schedule, manifest, missed-day alert | 7 straight days captured with complete manifests |
-| 2 · Thin slice | Not started | logical-model.md, dbt project, staging, intermediate, `fct_tows` and its dimensions, JSON export, first chart | `dbt build` green; the samples give 348 source identifiers and 345 Tows |
-| 3 · Headline dashboard | Not started | Wrecker name matching seed, Tow count by company and lot, Lot Concentration | Every number states its Period and scope; privacy check passed |
-| 4 · Grow | Not started | Outside sources one at a time; Time in storage, fees, Spikes, and seasons as history allows | Each outside source checked for coverage, cost, licence, and stable definitions |
+| 1 · Start daily capture | Not started | Capture design (technical-design.md §1), then the capture script with pytest, private raw archive, daily schedule, manifest, missed-day alert | Design written, decisions 2 and 3 logged; 7 straight days captured with complete manifests |
+| 2 · Thin slice | Not started | Logical model and data design (logical-model.md, technical-design.md §2), then the dbt project, staging, intermediate, `fct_tows` and its dimensions, JSON export, first chart | Design written; `dbt build` green; the samples give 348 source identifiers and 345 Tows |
+| 3 · Headline dashboard | Not started | Site design (technical-design.md §3), then the wrecker name matching seed, Tow count by company and lot, Lot Concentration | Design written; every number states its Period and scope; privacy check passed |
+| 4 · Grow | Not started | Outside sources one at a time, each with a short design note first; Time in storage, fees, Spikes, and seasons as history allows | Each outside source checked for coverage, cost, licence, and stable definitions |
 
-The thin slice starts with the logical model, written up as
-`docs/logical-model.md` from the draft in section 3. Capture needs no
-logical model, because it keeps raw records as received.
+Each build phase opens with a short design for what it builds, before
+any code. Capture needs no logical model, because it keeps raw records as
+received.
 
-## 3. Draft models
+## 3. Design
 
-### Logical
+### Logical model (draft)
 
 The first business process is the Tow, at one row per Tow after Double
 Reports merge. A daily Observation log sits underneath it for provenance
@@ -98,32 +98,12 @@ Keys and dimensions:
 - History: every dimension overwrites (type 1) to start. The Observation
   log already keeps every value the source reported.
 
-### Physical
+### Technical design
 
-The physical model is dbt on DuckDB, with dbt's staging, intermediate,
-and marts layers. Raw records stay in a private archive; only measure
-tables reach the site.
-
-```mermaid
-flowchart TD
-    C["Capture · Python, daily<br/>all pages saved as received, plus a manifest"]
-    R["Raw archive · private<br/>govtow/YYYY-MM-DD.jsonl, never edited"]
-    S["Staging · views<br/>stg_govtow__observations"]
-    I["Intermediate<br/>int_tow_observations (incremental), int_tows__double_reports_merged"]
-    M["Marts · tables<br/>fct_tows, dimensions, measure tables"]
-    W["Site · opentow.io<br/>JSON exports, aggregates only"]
-    C --> R --> S --> I --> M --> W
-```
-
-Staging translates source fields into OpenTow's language at the boundary.
-The Observation log is one incremental intermediate model. dbt snapshots
-don't fit, because GovTow has no reliable updated-at timestamp and a Tow
-dropping off the list is itself evidence.
-
-Tests by layer: pytest and a missed-day alert for capture; source
-freshness on the raw archive; `not_null` and `accepted_values` in
-staging; unit tests for the Double Report and Settled rules; a unique Tow
-key and Shares that add up to 100% in the marts.
+[technical-design.md](technical-design.md) is one doc that grows a
+section per phase: capture and storage (phase 1), data and dbt (phase 2),
+and the site (phase 3). It holds the draft physical model, dbt on DuckDB
+with staging, intermediate, and marts layers.
 
 ## 4. What unlocks as history grows
 
@@ -163,8 +143,8 @@ measures are plain mart tables with no semantic layer.
 
 - [ ] Find out whether the original private pipeline still captures, and
   where its archive is (decision 1).
-- [ ] Settle the raw archive location and the capture runner (decisions
-  2 and 3).
+- [ ] Write the capture design (technical-design.md §1) and settle the
+  raw archive location and the capture runner (decisions 2 and 3).
 - [ ] Probe the GovTow search API from the chosen runner: IP blocks, rate
   limits, page size, and the `recordcount` field.
 - [ ] Write the capture script test-first with pytest. It saves each

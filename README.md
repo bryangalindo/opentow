@@ -25,3 +25,5 @@ questions the data should answer, before any technical design.
   deferred.
 - [Roadmap](docs/roadmap.md): phases, gates, draft logical and physical
   models, and open decisions.
+- [Technical design](docs/technical-design.md): capture and storage, data
+  and dbt, and the site, one section per phase.
