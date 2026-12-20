@@ -3,12 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenTow — Houston towing data</title>
-<meta name="description" content="Open data on police-reported tows in Houston.">
+<title>OpenTow — Open data on police-reported tows in Houston</title>
+<meta name="description" content="OpenTow tracks police-reported tows in Houston using HPD-reported GovTow data: tow counts by day, storage lot, and wrecker company. Work in progress.">
+<meta name="author" content="Bryan Galindo">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://opentow.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenTow — Houston towing data">
-<meta property="og:description" content="Open data on police-reported tows in Houston.">
-<meta property="og:image" content="assets/hero-poster.jpg?v=e63d109">
+<meta property="og:site_name" content="OpenTow">
+<meta property="og:title" content="OpenTow — Open data on police-reported tows in Houston">
+<meta property="og:description" content="OpenTow tracks police-reported tows in Houston using HPD-reported GovTow data: tow counts by day, storage lot, and wrecker company. Work in progress.">
+<meta property="og:url" content="https://opentow.io/">
+<meta property="og:image" content="https://opentow.io/assets/hero-poster.jpg">
+<meta property="og:image:alt" content="Illustration of a tow truck towing a car">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenTow — Open data on police-reported tows in Houston">
+<meta name="twitter:description" content="OpenTow tracks police-reported tows in Houston using HPD-reported GovTow data: tow counts by day, storage lot, and wrecker company. Work in progress.">
+<meta name="twitter:image" content="https://opentow.io/assets/hero-poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://opentow.io/#website",
+      "name": "OpenTow",
+      "url": "https://opentow.io/",
+      "description": "Open data on police-reported tows in Houston.",
+      "publisher": {
+        "@id": "https://opentow.io/#bryan-galindo"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://opentow.io/#webpage",
+      "url": "https://opentow.io/",
+      "name": "OpenTow \u2014 Open data on police-reported tows in Houston",
+      "description": "OpenTow tracks police-reported tows in Houston using HPD-reported GovTow data: tow counts by day, storage lot, and wrecker company. Work in progress.",
+      "isPartOf": {
+        "@id": "https://opentow.io/#website"
+      },
+      "author": {
+        "@id": "https://opentow.io/#bryan-galindo"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://opentow.io/#bryan-galindo",
+      "name": "Bryan Galindo",
+      "url": "https://bryangalindo.com/",
+      "sameAs": [
+        "https://bryangalindo.com/",
+        "https://github.com/bryangalindo"
+      ]
+    }
+  ]
+}
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#212529;
@@ -23,7 +77,7 @@ body{margin:0;background:#fff;color:#212529;
 figcaption{color:#6c757d;font-size:14px;text-align:center}
 h1{font-size:40px;line-height:1.15;margin:0 0 16px;font-weight:600}
 .lead{font-size:20px;font-weight:300;margin:0 0 24px}
-h4{font-size:20px;margin:24px 0 10px;font-weight:600}
+h2{font-size:20px;margin:24px 0 10px;font-weight:600}
 ul{margin:0;padding-left:22px}
 li{margin:6px 0}
 a{color:#000;text-decoration:underline}
@@ -53,7 +107,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
     <div class="hero-text">
       <h1>OpenTow</h1>
       <p class="lead"><i>Open data on police-reported tows in Houston.</i></p>
-      <h4>About</h4>
+      <h2>About</h2>
       <ul>
         <li>Built on HPD-reported tows recorded in GovTow, through Find My
         Towed Car. Every number means that, never all tows in Houston.</li>

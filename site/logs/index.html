@@ -3,12 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenTow build log</title>
-<meta name="description" content="Houston's first towing dashboard.">
+<title>Build log — OpenTow</title>
+<meta name="description" content="Dated build log for OpenTow, open data on police-reported tows in Houston: conceptual model, roadmap, data sources, and daily capture.">
+<meta name="author" content="Bryan Galindo">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://opentow.io/logs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenTow — Houston towing data">
-<meta property="og:description" content="Houston's first towing dashboard.">
-<meta property="og:image" content="/assets/hero-poster.jpg">
+<meta property="og:site_name" content="OpenTow">
+<meta property="og:title" content="Build log — OpenTow">
+<meta property="og:description" content="Dated build log for OpenTow, open data on police-reported tows in Houston: conceptual model, roadmap, data sources, and daily capture.">
+<meta property="og:url" content="https://opentow.io/logs/">
+<meta property="og:image" content="https://opentow.io/assets/hero-poster.jpg">
+<meta property="og:image:alt" content="Illustration of a tow truck towing a car">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build log — OpenTow">
+<meta name="twitter:description" content="Dated build log for OpenTow, open data on police-reported tows in Houston: conceptual model, roadmap, data sources, and daily capture.">
+<meta name="twitter:image" content="https://opentow.io/assets/hero-poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://opentow.io/#website",
+      "name": "OpenTow",
+      "url": "https://opentow.io/",
+      "description": "Open data on police-reported tows in Houston.",
+      "publisher": {
+        "@id": "https://opentow.io/#bryan-galindo"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://opentow.io/logs/#webpage",
+      "url": "https://opentow.io/logs/",
+      "name": "Build log \u2014 OpenTow",
+      "description": "Dated build log for OpenTow, open data on police-reported tows in Houston: conceptual model, roadmap, data sources, and daily capture.",
+      "isPartOf": {
+        "@id": "https://opentow.io/#website"
+      },
+      "author": {
+        "@id": "https://opentow.io/#bryan-galindo"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://opentow.io/#bryan-galindo",
+      "name": "Bryan Galindo",
+      "url": "https://bryangalindo.com/",
+      "sameAs": [
+        "https://bryangalindo.com/",
+        "https://github.com/bryangalindo"
+      ]
+    }
+  ]
+}
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#212529;
@@ -28,11 +82,11 @@ ul{margin:0;padding-left:22px}
 li{margin:6px 0}
 a{color:#000;text-decoration:underline}
 .log{max-width:760px;padding:24px 0 64px}
-.log h2{font-size:30px;margin:32px 0 4px}
+.log h1{font-size:30px;margin:32px 0 4px}
 .log-note{color:#6c757d;margin:0 0 8px}
 article{border-top:1px solid #e5e5e5;padding:20px 0}
 time{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6c757d;font-weight:700}
-article h3{margin:4px 0 6px;font-size:20px}
+article h2{margin:4px 0 6px;font-size:20px}
 article p{margin:0;max-width:42em}
 footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:15px}
 @media (max-width:820px){
@@ -50,12 +104,12 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
   </nav>
 
   <section class="log">
-    <h2>Build log</h2>
+    <h1>Build log</h1>
     <p class="log-note">What we did, when we did it. Newest first.</p>
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>Where the data could come from</h3>
+      <h2>Where the data could come from</h2>
       <p>I listed every data source OpenTow could use and ruled none of
       them out: the GovTow public search we already sample, a direct feed
       from GovTow or HPD, records requests, Harris County's new lookup,
@@ -71,7 +125,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>A roadmap, with daily capture first</h3>
+      <h2>A roadmap, with daily capture first</h2>
       <p>I looked at how analytics projects usually run, from questions
       through logical and physical models to a first chart, and compared
       that with where OpenTow is. The questions, measures, and conceptual
@@ -93,7 +147,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>Repo tooling, redacted samples, Python 3.14</h3>
+      <h2>Repo tooling, redacted samples, Python 3.14</h2>
       <p>I set up the repo's working rules and tooling. AGENTS.md is the
       canonical agent file and CLAUDE.md just points to it. The rules cover
       domain-driven design, test-driven development, trunk-based development,
@@ -108,7 +162,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>Conceptual model settled, repo and page created</h3>
+      <h2>Conceptual model settled, repo and page created</h2>
       <p>All eight modelling decisions closed, one at a time: tow identity,
       tow date and time, Storage Lot as the one term, vehicle identity,
       Storage Stay as a concept, owner out of scope, core metrics frozen,
@@ -119,7 +173,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-17">December 17, 2026</time>
-      <h3>Language before technical details</h3>
+      <h2>Language before technical details</h2>
       <p>Reviewed the source site, Find My Towed Car, for its vocabulary, and
       checked the API samples: 761 records, 348 distinct tows. The same tow
       appears in many daily results, so OpenTow counts tows, never records.
@@ -129,7 +183,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-16">December 16, 2026</time>
-      <h3>Picked OpenTow back up</h3>
+      <h2>Picked OpenTow back up</h2>
       <p>Restarted the project after a pause. First step agreed: a conceptual
       data model and ubiquitous language, so the metrics and terms are
       settled before any technical work.</p>

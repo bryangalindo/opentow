@@ -3,12 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenTow roadmap</title>
-<meta name="description" content="Open data on police-reported tows in Houston.">
+<title>Roadmap — OpenTow</title>
+<meta name="description" content="OpenTow roadmap in five phases: questions and conceptual model, daily GovTow capture, a thin slice, the headline Houston towing dashboard, then outside sources.">
+<meta name="author" content="Bryan Galindo">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://opentow.io/roadmap/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenTow — Houston towing data">
-<meta property="og:description" content="Open data on police-reported tows in Houston.">
-<meta property="og:image" content="/assets/hero-poster.jpg">
+<meta property="og:site_name" content="OpenTow">
+<meta property="og:title" content="Roadmap — OpenTow">
+<meta property="og:description" content="OpenTow roadmap in five phases: questions and conceptual model, daily GovTow capture, a thin slice, the headline Houston towing dashboard, then outside sources.">
+<meta property="og:url" content="https://opentow.io/roadmap/">
+<meta property="og:image" content="https://opentow.io/assets/hero-poster.jpg">
+<meta property="og:image:alt" content="Illustration of a tow truck towing a car">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roadmap — OpenTow">
+<meta name="twitter:description" content="OpenTow roadmap in five phases: questions and conceptual model, daily GovTow capture, a thin slice, the headline Houston towing dashboard, then outside sources.">
+<meta name="twitter:image" content="https://opentow.io/assets/hero-poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://opentow.io/#website",
+      "name": "OpenTow",
+      "url": "https://opentow.io/",
+      "description": "Open data on police-reported tows in Houston.",
+      "publisher": {
+        "@id": "https://opentow.io/#bryan-galindo"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://opentow.io/roadmap/#webpage",
+      "url": "https://opentow.io/roadmap/",
+      "name": "Roadmap \u2014 OpenTow",
+      "description": "OpenTow roadmap in five phases: questions and conceptual model, daily GovTow capture, a thin slice, the headline Houston towing dashboard, then outside sources.",
+      "isPartOf": {
+        "@id": "https://opentow.io/#website"
+      },
+      "author": {
+        "@id": "https://opentow.io/#bryan-galindo"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://opentow.io/#bryan-galindo",
+      "name": "Bryan Galindo",
+      "url": "https://bryangalindo.com/",
+      "sameAs": [
+        "https://bryangalindo.com/",
+        "https://github.com/bryangalindo"
+      ]
+    }
+  ]
+}
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#212529;
@@ -20,12 +74,12 @@ ul{margin:0;padding-left:22px}
 li{margin:6px 0}
 a{color:#000;text-decoration:underline}
 .log{max-width:760px;padding:24px 0 64px}
-.log h2{font-size:30px;margin:32px 0 4px}
+.log h1{font-size:30px;margin:32px 0 4px}
 .log-note{color:#6c757d;margin:0 0 8px}
 article{border-top:1px solid #e5e5e5;padding:20px 0}
 .status{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6c757d;font-weight:700}
 .now .status{color:#000}
-article h3{margin:4px 0 6px;font-size:20px}
+article h2{margin:4px 0 6px;font-size:20px}
 article p{margin:0;max-width:42em}
 footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:15px}
 </style>
@@ -39,13 +93,13 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
   </nav>
 
   <section class="log">
-    <h2>Roadmap</h2>
+    <h1>Roadmap</h1>
     <p class="log-note">Where OpenTow is headed, in five phases. Updated
     <time datetime="2026-12-20">December 20, 2026</time>.</p>
 
     <article>
       <span class="status">Done</span>
-      <h3>0 · Questions and conceptual model</h3>
+      <h2>0 · Questions and conceptual model</h2>
       <p>The questions, measures, and terms came first. OpenTow asks who tows
       vehicles in Houston, from where, to which storage lots, and how
       concentrated that is.</p>
@@ -53,7 +107,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article class="now">
       <span class="status">Now</span>
-      <h3>1 · Start daily capture</h3>
+      <h2>1 · Start daily capture</h2>
       <p>GovTow lists a tow for about 30 days, so OpenTow has to capture it
       every day and keep every capture. A missed day can't be recovered.
       It starts with a short design: where captures are stored, how a
@@ -63,7 +117,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <span class="status">Next</span>
-      <h3>2 · Thin slice</h3>
+      <h2>2 · Thin slice</h2>
       <p>One number from raw data to this site: tows by day and by storage
       lot. It starts with the data design and ends when the build passes
       and the September 2025 samples count 345 tows.</p>
@@ -71,7 +125,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <span class="status">Later</span>
-      <h3>3 · Headline dashboard</h3>
+      <h2>3 · Headline dashboard</h2>
       <p>Tows by wrecker company and storage lot, and how many of a company's
       tows go to one lot. It starts with a short design for how the site
       shows each number and its caveats. Every number states its period
@@ -81,7 +135,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <span class="status">Ongoing</span>
-      <h3>4 · Grow</h3>
+      <h2>4 · Grow</h2>
       <p>Outside sources, added one at a time after a check: Super
       Neighborhoods, distance to the nearest storage lot, vehicle make and
       model, weather, and holidays. Some numbers also wait on history. Time
