@@ -12,21 +12,17 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
   it into context by default; this is a pointer, not an import.
 - `data/samples/govtow/README.md`: where the samples came from and
   how they were redacted.
-- `docs/metrics.md`: questions, measures, and breakdowns.
-- `docs/source.md`: GovTow scope rules, counting rules, unknowns, and
-  sample evidence.
-- `docs/decisions.md`: the decision log, and what is deferred.
 
 ## Project rules
 
 - Modelling follows domain-driven design. For language, scope,
-  counting, and metrics, the docs above win, and this file doesn't
-  repeat them. Source terms come from a foreign context:
+  counting, and metrics, the conceptual model wins, and this file
+  doesn't repeat it. Source terms come from a foreign context:
   translate them at the boundary, never adopt them raw.
 - No PII in this public repo. Samples are redacted; keep them that
   way. Never commit real VINs, plates, phone numbers, owner details.
 - Work worth noting gets a dated build-log entry in
-  `site/index.html`, newest first.
+  `site/logs/index.html`, newest first.
 - Prose goes through the humanizer skill before it ships: README,
   docs, site copy, build-log entries. Skill:
   https://github.com/blader/humanizer (`npx skills add

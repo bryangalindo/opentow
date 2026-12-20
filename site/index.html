@@ -44,6 +44,7 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 <body>
 <div class="container">
   <nav class="top">
+    <a href="/logs/">Logs</a>
     <a href="https://github.com/bryangalindo/opentow">GitHub</a>
     <a href="https://bryangalindo.com">Bryan Galindo</a>
   </nav>
@@ -80,73 +81,6 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
     </figure>
   </section>
 
-  <section class="log">
-    <h2>Build log</h2>
-    <p class="log-note">What we did, when we did it. Newest first.</p>
-
-    <article>
-      <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>Repo tooling, redacted samples, Python 3.14</h3>
-      <p>I set up the repo's working rules and tooling. AGENTS.md is the
-      canonical agent file and CLAUDE.md just points to it. The rules cover
-      domain-driven design, test-driven development, trunk-based development,
-      and a humanizer pass on all prose. Pre-commit hooks run ruff and
-      sqlfluff. I copied the three September 2025 GovTow sample files from
-      the original private repo and redacted the identifiers, so repeat tows
-      can still be studied without publishing real VINs or plates. Python is
-      pinned to 3.14, which current Airflow and dbt both support. I also
-      copied a source-schema file over, then dropped it. The samples and
-      conceptual model already carry that evidence.</p>
-    </article>
-
-    <article>
-      <time datetime="2026-12-20">December 20, 2026</time>
-      <h3>Conceptual model settled, repo and page created</h3>
-      <p>All eight modelling decisions closed, one at a time: tow identity,
-      tow date and time, Storage Lot as the one term, vehicle identity,
-      Storage Stay as a concept, owner out of scope, core metrics frozen,
-      attributes by concept. Snapshot was removed from the domain model and
-      kept as a provenance note. The model is published in the repo with a
-      Mermaid diagram, and this page went up.</p>
-      <p>Later that day, eleven more decisions closed the same way. The
-      guiding question is now who tows vehicles in Houston, from where, to
-      which storage lots, and how concentrated that is. OpenTow describes
-      towing and doesn't judge companies, because the source records
-      nothing about consent, fees charged, or intent. The metrics became
-      five measures (tow count, lot concentration, extra haul distance,
-      time in storage, maximum storage fees) and nine ways to split them,
-      from wrecker company and storage lot to Super Neighborhood and US
-      federal holidays.</p>
-      <p>Checks on the samples changed some definitions. A few tows appear
-      twice under different source identifiers, so the same vehicle at the
-      same lot on the same day now counts as one tow. Most reported tow
-      times match the minute the lot received the vehicle, so what tow time
-      means stays an open question. The samples were pulled in February
-      2026, five months after the tows, and still showed no releases.
-      OpenTow will snapshot the source daily and keep every snapshot, and a
-      vehicle that drops out early is labelled presumed released, never
-      simply released. The model now lives in four docs: the conceptual
-      model, metrics, the GovTow source, and the decision log.</p>
-    </article>
-
-    <article>
-      <time datetime="2026-12-17">December 17, 2026</time>
-      <h3>Language before technical details</h3>
-      <p>Reviewed the source site, Find My Towed Car, for its vocabulary, and
-      checked the API samples: 761 records, 348 distinct tows. The same tow
-      appears in many daily results, so OpenTow counts tows, never records.
-      Most tows report a date with no time, and midnight means time unknown,
-      not a tow at midnight.</p>
-    </article>
-
-    <article>
-      <time datetime="2026-12-16">December 16, 2026</time>
-      <h3>Picked OpenTow back up</h3>
-      <p>Restarted the project after a pause. First step agreed: a conceptual
-      data model and ubiquitous language, so the metrics and terms are
-      settled before any technical work.</p>
-    </article>
-  </section>
 
   <footer>
     <p>OpenTow is a work in progress by
