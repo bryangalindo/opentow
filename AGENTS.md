@@ -14,23 +14,12 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
 
 ## Project rules
 
-- Use the conceptual model's language exactly: Tow, Tow Date, Tow Time
-  (unknown unless actually reported; midnight means unknown), Vehicle
-  (VIN primary, plate fallback), Wrecker Company, Storage Lot,
-  Storage Stay, Towed From.
-- Scope is HPD-reported tows recorded in GovTow, 30-day window. Never
-  claim counts cover all Houston tows. Count Tows, never records —
-  the same tow appears in many daily query results.
-- Modelling follows domain-driven design: the ubiquitous language in
-  `docs/conceptual-model.md` is authoritative; GovTow/source terms are
-  a foreign context, translated at the boundary, never adopted raw;
-  owner and lien holder are outside the bounded context.
+- Modelling follows domain-driven design. The conceptual model is
+  authoritative for language, scope, counting, and metrics — it is
+  not restated here. Source terms are a foreign context, translated
+  at the boundary, never adopted raw.
 - No PII in this public repo. Samples are redacted; keep them that
   way. Never commit real VINs, plates, phone numbers, owner details.
-- Unknown source terms (status meaning, disposition, flags) stay
-  marked unknown until defined from evidence. Do not invent meanings.
-- Core metrics are frozen in the conceptual model. Enrichment metrics
-  (geography, weather, VIN decode) are gated on a source check first.
 - Meaningful work gets a timestamped build-log entry in
   `site/index.html`, newest first.
 
