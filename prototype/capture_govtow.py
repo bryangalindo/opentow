@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""Stopgap GovTow raw capture for OpenTow. Daily snapshot, append-only across days.
+"""Stopgap GovTow raw capture for OpenTow. One snapshot per run.
 
 Pulls the GovTow advanced search (the public search behind
 FindMyTowedCar.com) in repeat passes, because page ordering is
 unstable between requests and one pass both duplicates and misses
-tows. Each distinct record is stored once per run, raw fields
-untouched, wrapped with capture metadata:
+tows. Every record received is stored, duplicates included, raw
+fields untouched, wrapped with capture metadata. Deduplication
+happens downstream in staging, on Towing_Id, not at capture:
 
     {"captured_at": "...", "pass": 1, "record": {...raw...}}
 
-Output is one snapshot file per capture day (Houston date),
-holding the full GovTow listing as captured that day:
+Every run takes its own snapshot of the source, holding the full
+GovTow listing as captured in that run:
 
-    <out-dir>/govtow-YYYY-MM-DD.jsonl
+    <out-dir>/govtow-YYYY-MM-DDTHHMMSS.jsonl   (Houston time)
     <out-dir>/govtow-manifest.jsonl   (one line per run, no PII)
 
-Snapshot files are immutable once written. A rerun on a later day
-writes that day's snapshot and never edits a prior day's. A rerun
-on the same day writes a timestamped snapshot
-(govtow-YYYY-MM-DD-HHMMSS.jsonl) instead of overwriting.
+Snapshot files are immutable once written. A later run never
+overwrites or appends to an earlier snapshot; it writes a new
+timestamped file and a manifest entry referencing it. A daily
+schedule therefore produces one snapshot per day, and manual
+reruns produce additional snapshots.
 
 Records contain license plates and VINs as published by GovTow.
 Keep the output directory private and out of git.
@@ -145,7 +147,8 @@ def check(name, status, detail):
     return {"check": name, "status": status, "detail": detail}
 
 
-def build_checks(stats, records, lines_written, prev_recordcount, min_completeness):
+def build_checks(stats, records, rows_received, lines_written,
+                 prev_recordcount, min_completeness):
     checks = []
     recordcount = stats["recordcount"] or 0
     distinct = len(records)
@@ -164,8 +167,8 @@ def build_checks(stats, records, lines_written, prev_recordcount, min_completene
     ))
     checks.append(check(
         "lines_written",
-        "pass" if lines_written == distinct else "fail",
-        {"lines_written": lines_written, "records_intended": distinct},
+        "pass" if lines_written == rows_received else "fail",
+        {"lines_written": lines_written, "rows_received": rows_received},
     ))
     if prev_recordcount:
         drop = 1 - recordcount / prev_recordcount
@@ -186,7 +189,10 @@ def build_checks(stats, records, lines_written, prev_recordcount, min_completene
         "duplicate_rate_within_pass",
         "warn" if worst_dup_rate > 0.25 else "pass",
         {"worst_pass_duplicate_rate": round(worst_dup_rate, 4),
-         "rows_seen": stats["rows_seen"]},
+         "overall_duplicate_rate": round(
+             1 - distinct / rows_received, 4) if rows_received else 0.0,
+         "rows_received": rows_received,
+         "distinct_towing_ids": distinct},
     ))
 
     missing = {}
@@ -231,6 +237,7 @@ def format_alert_email(summary, manifest_path):
         f"Snapshot file: {summary['file']}",
         f"Manifest: {manifest_path}",
         f"API recordcount: {summary['recordcount']}",
+        f"Rows received: {summary['rows_received']}",
         f"Distinct Towing_Ids captured: {summary['distinct_towing_ids']}",
         f"Completeness: {summary['completeness']:.1%}",
         f"Failed checks: {', '.join(summary['failed_checks'])}",
@@ -287,17 +294,20 @@ def main(argv=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     now_houston = datetime.now(ZoneInfo("America/Chicago"))
     today = now_houston.date()
-    data_path = out_dir / f"govtow-{today.isoformat()}.jsonl"
-    if data_path.exists():
-        stamp = now_houston.strftime("%H%M%S")
-        data_path = out_dir / f"govtow-{today.isoformat()}-{stamp}.jsonl"
+    stamp = now_houston.strftime("%Y-%m-%dT%H%M%S")
+    data_path = out_dir / f"govtow-{stamp}.jsonl"
+    suffix = 2
+    while data_path.exists():  # same-second rerun: never overwrite
+        data_path = out_dir / f"govtow-{stamp}-{suffix}.jsonl"
+        suffix += 1
     manifest_path = out_dir / "govtow-manifest.jsonl"
     prev_recordcount = previous_recordcount(manifest_path)
     captured_at = datetime.now(timezone.utc).isoformat()
 
     stats = {"recordcount": 0, "pages_fetched": 0, "rows_seen": 0,
              "empty_pages_mid_pagination": 0, "pass_duplicate_rates": []}
-    records = {}  # Towing_Id -> (pass, raw record), first seen wins
+    records = {}  # Towing_Id -> raw record, first seen, for checks only
+    rows_all = []  # (pass, raw record) for every row received, dupes kept
     passes_run = 0
     error = None
     try:
@@ -311,9 +321,10 @@ def main(argv=None):
                     1 - len(set(ids_this_pass)) / len(rows))
             before = len(records)
             for record in rows:
+                rows_all.append((pass_num, record))
                 towing_id = record.get("Towing_Id")
                 if towing_id is not None and towing_id not in records:
-                    records[towing_id] = (pass_num, record)
+                    records[towing_id] = record
             print(f"pass {pass_num}: {len(rows)} rows, "
                   f"{len(records)} distinct Towing_Ids so far")
             if pass_num > 1 and len(records) == before:
@@ -325,7 +336,7 @@ def main(argv=None):
     # Write a new snapshot file. Existing snapshots are never edited.
     size_before = 0
     with data_path.open("x", encoding="utf-8") as handle:
-        for pass_num, record in records.values():
+        for pass_num, record in rows_all:
             line = {"captured_at": captured_at, "pass": pass_num, "record": record}
             handle.write(json.dumps(line, ensure_ascii=False) + "\n")
 
@@ -339,7 +350,7 @@ def main(argv=None):
                 lines_written += 1
 
     checks, completeness = build_checks(
-        stats, {tid: rec for tid, (_, rec) in records.items()},
+        stats, records, len(rows_all),
         lines_written, prev_recordcount, args.min_completeness)
     if error:
         checks.append(check("fetch", "fail", {"error": error}))
@@ -352,8 +363,10 @@ def main(argv=None):
         "previous_recordcount": prev_recordcount,
         "pages_fetched": stats["pages_fetched"],
         "passes_run": passes_run,
-        "rows_seen": stats["rows_seen"],
+        "rows_received": len(rows_all),
         "distinct_towing_ids": len(records),
+        "duplicate_rate": round(
+            1 - len(records) / len(rows_all), 4) if rows_all else 0.0,
         "completeness": round(completeness, 4),
         "lines_written": lines_written,
         "checks": checks,
@@ -362,9 +375,9 @@ def main(argv=None):
     with manifest_path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(manifest) + "\n")
 
-    print(f"recordcount {stats['recordcount']}, distinct {len(records)}, "
-          f"completeness {completeness:.1%}, lines written {lines_written} "
-          f"to {data_path}")
+    print(f"recordcount {stats['recordcount']}, rows received {len(rows_all)}, "
+          f"distinct {len(records)}, completeness {completeness:.1%}, "
+          f"lines written {lines_written} to {data_path}")
     for c in checks:
         print(f"  {c['status']:4} {c['check']}: {c['detail']}")
 
@@ -375,6 +388,7 @@ def main(argv=None):
             "captured_at": captured_at,
             "file": data_path.name,
             "recordcount": stats["recordcount"],
+            "rows_received": len(rows_all),
             "distinct_towing_ids": len(records),
             "completeness": round(completeness, 4),
             "failed_checks": [c["check"] for c in failed],
