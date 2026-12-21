@@ -24,11 +24,12 @@ source only lists a tow for about 30 days.
 
 - [Conceptual data model](docs/conceptual-model.md): ubiquitous
   language, entities and relationships, and attributes.
-- [Metrics](docs/metrics.md): questions, measures, and breakdowns.
+- [Metrics](docs/metrics.md): questions, measures, breakdowns, and
+  metric terms.
 - [Data sources](docs/data-sources.md): every candidate source, what it
   costs, how hard it is to pull on a schedule, and which metrics it feeds.
-- [GovTow](docs/govtow.md): scope rules, counting rules, unknowns,
-  and evidence from the samples.
+- [GovTow](docs/govtow.md): scope rules, counting rules, source
+  record terms, unknowns, and evidence from the samples.
 - [Decisions](docs/decisions.md): every settled decision, and what is
   deferred.
 - [Roadmap](docs/roadmap.md): phases, gates, draft logical and physical

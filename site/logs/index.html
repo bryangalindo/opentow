@@ -108,6 +108,38 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
     <p class="log-note">What we did, when we did it. Newest first.</p>
 
     <article>
+      <time datetime="2026-12-21">December 21, 2026</time>
+      <h2>Lesson learned: I showed the model the API too early</h2>
+      <p>Ten of the 23 terms in OpenTow's ubiquitous language weren't towing
+      words. In domain-driven design, that list is for words the people in
+      the business use. Mine had three terms for quirks in the source
+      records, such as Double Report, and seven for OpenTow's own
+      calculations, such as Baseline and Share.</p>
+      <p>I gave the AI model the GovTow API responses while we were still
+      working out the language, so it described the data as well as the
+      towing. We were also designing metrics at the same time, and those
+      terms got in too.</p>
+      <p>I caught it just before the logical model, which is the next design
+      step and takes its entities and names from this language. The terms
+      were about to influence it, and from there they would have reached
+      table names, tests, and the dashboard. A change to
+      GovTow's API, or a second source, could have meant changing the
+      language and everything named after it. Someone who works in towing
+      couldn't have checked the list, because they wouldn't know many of
+      the words. And Presumed Released could have passed for something that
+      happened to a vehicle, when it only means the vehicle dropped off
+      GovTow's list early.</p>
+      <p>Next time I'll have the model search the web and browse the Find My
+      Towed Car site first, then write the language from that. The API
+      responses come after, to test the language. Each term also has to
+      pass one check: would someone who works in Houston towing recognise
+      it without knowing how OpenTow gets or counts its data?</p>
+      <p>The calculation terms are now in <a href="https://github.com/bryangalindo/opentow/blob/main/docs/metrics.md">metrics</a> and the source terms in the
+      <a href="https://github.com/bryangalindo/opentow/blob/main/docs/govtow.md">GovTow notes</a>, with the same definitions. The check is written into
+      the <a href="https://github.com/bryangalindo/opentow/blob/main/docs/conceptual-model.md">conceptual model</a>.</p>
+    </article>
+
+    <article>
       <time datetime="2026-12-20">December 20, 2026</time>
       <h2>A stopgap snapshot, raw means raw</h2>
       <p>GovTow listings age out, so I can't wait for the real pipeline to
@@ -255,4 +287,3 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 </div>
 </body>
 </html>
-

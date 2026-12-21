@@ -51,6 +51,25 @@ Tow Date whose count can no longer grow).
   each query, and days with a complete observation against the days in a
   Period. It says how far to trust a count and is never published as a
   towing metric.
+- A reported Tow Time of 00:00 means the time is unknown, not midnight.
+- The source carries a make code and no model.
+- Source fields that are not attributes of any domain concept:
+  query-window dates, masked VIN, status, disposition, record type, body
+  colour, stolen / blocked / paid flags, phone numbers, audit actor
+  identifiers, owner fields. They stay in the archive. Status,
+  disposition, and record type are used only as evidence for the unknowns
+  in section 3.
+
+### Source record terms
+
+Words for what the records show. They are not part of the ubiquitous
+language.
+
+| Term | Means | Does not mean |
+|---|---|---|
+| Double Report | Two or more source records, under different source identifiers, for the same Vehicle at the same Storage Lot on the same Tow Date. Counts as one Tow | A vehicle towed twice; a second tow that day to a different lot |
+| Vehicle Unidentified | A tow whose vehicle has neither VIN nor plate. Counted in tow totals, and shown as its own group wherever the Vehicle matters | A tow that did not happen |
+| Presumed Released | The vehicle stopped appearing in the source while the source's own rules say it should still be listed. Always labelled as presumed | A reported release; a tow that dropped out once its listing period ended |
 
 ## 3. Unknowns, explicitly
 
@@ -65,7 +84,8 @@ section 4.
   lot, or when the report was entered.
 - **Received**: whether it is always a real arrival, or sometimes a
   filled-in default.
-- **Source identifier**: whether it is one-to-one with a Tow. Possible
+- **Source identifier**: whether it is one-to-one with a Tow. OpenTow
+  treats it as a reference to a Tow and monitors that. Possible
   Double Reports suggest not. This tests decision 1's assumption
   ([decisions.md](decisions.md)).
 - **Status, disposition, record type**: what their values mean. Daily
