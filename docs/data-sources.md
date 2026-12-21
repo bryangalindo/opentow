@@ -1,9 +1,10 @@
 # Data sources
 
-Every place OpenTow could get data, checked Dec 20, 2026. Nothing is
-ruled out yet. The point is to see what each source costs, how hard it
-is to pull on a schedule, and which measures and breakdowns in
-[metrics.md](metrics.md) it feeds.
+Every place OpenTow could get data, checked Dec 20, 2026, with what
+each source costs, how hard it is to pull on a schedule, and which
+measures and breakdowns in [metrics.md](metrics.md) it feeds. The sources chosen for v1, with
+verified endpoints, limits, and match rates, are in
+[v1-sources.md](v1-sources.md).
 
 Difficulty means difficulty of getting the data repeatedly, not once:
 
@@ -72,7 +73,7 @@ Pickup place, Area, and Extra Haul all wait on locating places.
 | Census TIGER/Line, TIGERweb, ACS | Tract and block-group boundaries; population denominators | Free | Easy. TIGERweb needs no key; ACS uses a free API key. Annual refresh. |
 | Census Geocoder | Pickup-place and lot coordinates, plus census geography | Free, no key, batches up to 10,000 addresses | Easy. Coordinates are interpolated along street segments, not rooftop. Match quality on messy tow addresses is untested. |
 | OpenStreetMap Nominatim | Geocoding; place and road context | Free | Easy to connect, medium to hard at volume. The public instance allows 1 request a second per application and throttles recurring bulk work to 4 requests a minute. Heavy use means self-hosting. |
-| Commercial geocoders: Geocodio, Mapbox, HERE, Google, Smarty, OpenCage, Geoapify | Geocoding, some with rooftop accuracy | Geocodio $1 per 1,000 after 2,500 free a day. Mapbox permanent storage $5 per 1,000. Google $5 per 1,000 after 10,000 free a month, with storage limits | Easy. At hundreds of tows a day, free tiers may cover it. Whether terms allow storing results permanently is the deciding question. |
+| Commercial geocoders: Geocodio, Mapbox, HERE, Google, Smarty, OpenCage, Geoapify | Geocoding, some with rooftop accuracy | Geocodio $1 per 1,000 after 2,500 free a day. Mapbox permanent storage $5 per 1,000. Google $5 per 1,000 after 10,000 free a month, with storage limits | Easy. We picked Geocodio for v1 because results may be stored permanently and the free tier covers deduped addresses. See [v1-sources.md](v1-sources.md). |
 | Address validation: USPS, Smarty, Melissa | Standardised addresses before geocoding | Subscription; Smarty rooftop plans from about $125 a month | Easy. Only worth it if address quality blocks geocoding. |
 | Routing: OSRM, OpenRouteService, Mapbox Directions, Google Routes | Extra Haul distance from pickup place to lot, and to nearer lots | OSRM free if self-hosted. Commercial routing is per-request with free tiers | Easy to medium. Straight-line distance needs no source; road distance does. |
 
@@ -100,7 +101,7 @@ Explains spikes and patterns. None of this creates tow counts.
 | Weather: NOAA NCEI and GHCN-Daily, Iowa Environmental Mesonet, Open-Meteo, commercial weather APIs | Weather breakdown, wet versus dry days | Free. NCEI needs a free token, 5 requests a second and 10,000 a day. Open-Meteo historical data is free for non-commercial use | Easy. Station choice and day boundary matter more than cost. |
 | Flood: Harris County Flood Control gauges, FEMA floodplain, USGS gauges | Flood-day spike explanations; flood-prone pickup areas | Free | Easy to medium. Live feeds are easier than historical archives. |
 | Houston TranStar feeds | Freeway incidents, lane closures, speeds; spike and Tow Type context | Free, live-feed access by contacting TranStar | Medium. XML, JSON, and RSS updated about once a minute. OpenTow would have to archive it to have history, and gaps in that archive could not be filled later. |
-| TxDOT CRIS crash data | Crash context for incident tows | Free public extracts after one-time registration; single crash reports $6 | Medium. Extract mechanics and reporting lag need checking. |
+| TxDOT CRIS crash data | Crash context for incident tows | Free public extracts after one-time registration; single crash reports $6 | Medium. Checked Dec 20, 2026: the public Query Builder works without an account up to 75,000 matches, query POSTs are fingerprint-gated, and the registered extract is CSV by city with a Run Daily option. We created an account and submitted a test extract. It is a quarterly snapshot, not v1 core. See [v1-sources.md](v1-sources.md). |
 | HPD monthly NIBRS crime data | Area context, stolen-vehicle context | Free | Easy to medium. Monthly spreadsheet by beat and block range. |
 | City of Houston 311 and parking citations | Parking-enforcement and complaint context for pickup places | Free | Easy to medium. The 311 layer is a moving subset, so history must be archived. Citations are a published dataset. |
 | Calendar and events: federal holidays, school calendars, sports and major events, road-work permits | Calendar breakdown; spike explanations | Free to low; event APIs have free tiers | Easy. The date dimension itself needs no source. |
@@ -159,6 +160,42 @@ pull but feeds less than hoped, since storage facilities and
 addresses are mostly absent. GovTow stays medium, with a condition:
 a scheduled pull works, but only if you repeat the passes and union
 on distinct Towing_Ids. One pass over the pages is not enough.
+
+
+## Second pass, same day
+
+Later on Dec 20, 2026 I prototyped the skipped sources that were
+free to pull, then created the two accounts worth having. The catalog moved from 13 pulled, 4 partial, 30 skipped to
+21 pulled, 8 partial, 18 skipped. Sanitised pullers for the new
+sources are in [`prototype/`](../prototype/). Outputs stay local.
+
+What changed:
+
+- The TDLR tow and storage inquiry pulls over plain GET pagination.
+  It is the lot registry the Socrata dataset lacked: 97 Houston
+  storage facilities and 408 tow truck companies, addresses on every
+  detail. GovTow lots match 34 of 37 exact, wreckers 130 of 160
+  loose. Filed fee schedules are empty boilerplate.
+- Texas Comptroller entity data is in Socrata dataset
+  `9cir-efmm`, with a keyed public-data API as well. Searching every GovTow
+  name and unioning with TDLR covers 152 of 160 wrecker names exact.
+  DBA fields are near empty, and entity status has to be part of
+  the match rule.
+- Auction lists, rate caps, HPD NIBRS aggregates, TranStar RSS,
+  NHTSA recalls and complaints, LEHD jobs, TxDOT traffic counts,
+  and a Wayback snapshot inventory all pulled. HCAD parcels, FEMA
+  floodplain, EPA fuel economy, and parking citation files did not.
+- I created a Geocodio account on the free tier. All 742 deduped
+  prototype addresses matched, lots 34 of 37 rooftop. Accuracy and
+  state checks belong in the pipeline, because typos and freeway
+  descriptions produce place-level and out-of-state matches.
+- I created a TxDOT CRIS account and submitted a Houston 2026 test
+  extract. The public Query Builder also works without an account.
+  Details and limits are in [v1-sources.md](v1-sources.md).
+
+The 18 still skipped are restricted, or need money, a contract, a
+records request, or a human. The tables above list them with
+reasons.
 
 ## Sources
 
