@@ -109,15 +109,23 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
-      <h2>Raw means raw</h2>
-      <p>Same day, one change to the snapshot script: every run now takes its own timestamped snapshot of the source, and it keeps every record GovTow sends, duplicates included, rather than storing each tow once. Deduplication moves downstream to staging, on the tow ID, where it can be tested and undone. The manifest still reports distinct tows, completeness against GovTow's own count, and the duplicate rate, and the checks now compare lines written against rows received. Snapshot files get roughly three times larger, the price of not deciding at capture time what counts as the same tow. A daily schedule will produce one snapshot a day, and a manual rerun just adds another.</p>
-    </article>
-    <article>
-      <time datetime="2026-12-20">December 20, 2026</time>
-      <h2>A stopgap daily snapshot</h2>
-      <p>GovTow listings age out, so capture can't wait for the real pipeline. I wrote a small stopgap script that pulls the GovTow search in repeat passes and saves one raw snapshot file per day. A manifest records how complete each pull was. The script checks itself on every run: distinct tows against the count GovTow reports, lines written against records intended, and the record count against the previous run. A failed check exits non-zero and can send a failure email. On the first live run, it captured every record GovTow reported. Snapshots contain plates and VINs, so they stay private and out of the repo. The script is in
+      <h2>A stopgap snapshot, raw means raw</h2>
+      <p>GovTow listings age out, so I can't wait for the real pipeline to
+      start capturing them. I wrote a small stopgap script that pulls the
+      GovTow search in repeat passes. Each run saves its own timestamped
+      snapshot, with every record GovTow sends, duplicates included. I'm
+      not storing each tow once here. Deduplication can happen later in
+      staging, on the tow ID, where I can test it and undo it. A manifest
+      records how complete each pull was. The script also checks itself on
+      every run: distinct tows against the count GovTow reports, lines
+      written against rows received, and the record count against the
+      previous run. If a check fails, it exits non-zero and can send a
+      failure email. In live tests it captured 99.9% of the tows GovTow
+      reported. The snapshots have plates and VINs in them, so they stay
+      private and out of the repo. The script is in
       <a href="https://github.com/bryangalindo/opentow/tree/main/prototype">prototype/</a>
-      and will be thrown away when phase 1 proper lands.</p>
+      and I'll throw it away when phase 1 proper lands. It will run daily
+      for one snapshot a day, and a manual rerun just adds another.</p>
     </article>
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
