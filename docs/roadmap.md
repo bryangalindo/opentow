@@ -65,36 +65,42 @@ received.
 
 ### Logical model (draft)
 
-The first business process is the Tow, at one row per Tow after Double
-Reports merge. A daily Snapshot log sits underneath it for provenance
-and is never published. Storage Stays wait until a release lifecycle is
-observed (decision 5).
+The model is named in domain terms only
+([conceptual-model.md](conceptual-model.md)). Source record terms
+([govtow.md](govtow.md)) appear only in the provenance section below and
+in the rules that build a Tow from source records. Metric terms
+([metrics.md](metrics.md)) are calculated from the model in measure
+tables and never stored on a fact.
+
+The first business process is the Tow, at one row per Tow. Storage Stays
+wait until a release lifecycle is observed (decision 5).
 
 | Fact table | Type | Grain | Date | Wrecker Company | Storage Lot | Towed-From Location | Area | Vehicle | Tow Type |
 |---|---|---|---|---|---|---|---|---|---|
 | Tow | Transaction | One row per Tow | Tow Date | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Snapshot | Periodic snapshot (Kimball's term) | One row per Tow per daily capture | Snapshot date | | | | | | |
 
-A Tow is one event, so it is a transaction fact. The Snapshot log
-drives First Seen, Last Seen, Aged Out, and Settled. Storage Stays, when
-they come, become an accumulating snapshot built from that log: one row
-per stay, updated as each milestone arrives.
+A Tow is one event, so it is a transaction fact. Storage Stays, when
+they come, become an accumulating snapshot (Kimball's term): one row per
+stay, with Received and Released filled in as each happens.
 
-Measures from the Tow fact:
+Measures from the Tow fact, each calculated in a measure table:
 
 - Tow count: distinct tow keys, split by any dimension.
 - Lot Concentration: Tows grouped by Wrecker Company and Storage Lot.
-- Extra Haul: a column on the Tow fact, added in phase 4.
+- Extra Haul: from a haul distance on the Tow fact (Towed From to
+  Storage Lot), compared with the distance to the nearest Storage Lot
+  that could have taken the Vehicle. Added in phase 4.
 - Time in storage and Maximum storage fees: later, from Storage Stays.
 
 Keys and dimensions:
 
 - Tow key: OpenTow's own surrogate, from the Vehicle stand-in, Storage
-  Lot, and Tow Date (decision 10). A Tow with no Vehicle identifier keeps
-  its source identifier, so nothing merges by guesswork. Source
-  identifiers stay on the fact as a degenerate dimension.
+  Lot, and Tow Date (decision 10). A Tow with no Vehicle identifier is
+  keyed from its source identifier, so nothing merges by guesswork. Source
+  identifiers are not on the Tow fact; see Provenance.
 - Every dimension has an Unknown member, so unknown values form their own
-  group and stay in Share denominators (decision 13).
+  group and stay in Share denominators (decision 13). Group labels shown
+  on the site are domain words, not source record terms.
 - Wrecker Company: raw names map to one company through a reviewed seed
   of name variants. The samples hold 125 raw names.
 - Vehicle: a stable stand-in key (a salted hash of the VIN, else plate and
@@ -103,11 +109,25 @@ Keys and dimensions:
 - Towed-From Location: normalised address, geocode, Super Neighborhood.
   Published only as places with many Tows of different Vehicles, never a
   single home.
-- Date: weekday, month, season, US federal holiday, Settled flag.
+- Area: Houston Super Neighborhoods (decision 15). Area is not yet in
+  any term table.
+- Date: weekday, month, season, US federal holiday. Calendar attributes
+  only, because outside sources such as weather share it.
 - Tow Type: Incident Management, Private Property, or Unknown. Every Tow
   is Unknown until the source shows the type.
 - History: every dimension overwrites (type 1) to start. The Snapshot
   log already keeps every value the source reported.
+
+Provenance, never published and not a business process:
+
+- Snapshot log: one row per Tow per daily Snapshot (a periodic snapshot,
+  in Kimball's term). It drives First Seen, Last Seen, Aged Out, and
+  Settled. Settled belongs to a Tow Date, so it lives here, not on the
+  Date dimension.
+- Source identifiers: which source identifiers make up each Tow. A
+  Double Report gives one Tow more than one.
+- When Storage Stays come, this section gives evidence for Received and
+  Released.
 
 ### Technical design
 
