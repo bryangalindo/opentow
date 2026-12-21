@@ -109,6 +109,13 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 
     <article>
       <time datetime="2026-12-20">December 20, 2026</time>
+      <h2>A stopgap daily snapshot</h2>
+      <p>GovTow listings age out, so capture can't wait for the real pipeline. I wrote a small stopgap script that pulls the GovTow search in repeat passes and saves one raw snapshot file per day. A manifest records how complete each pull was. The script checks itself on every run: distinct tows against the count GovTow reports, lines written against records intended, and the record count against the previous run. A failed check exits non-zero and can send a failure email. On the first live run, it captured every record GovTow reported. Snapshots contain plates and VINs, so they stay private and out of the repo. The script is in
+      <a href="https://github.com/bryangalindo/opentow/tree/main/prototype">prototype/</a>
+      and will be thrown away when phase 1 proper lands.</p>
+    </article>
+    <article>
+      <time datetime="2026-12-20">December 20, 2026</time>
       <h2>The v1 source list, checked by pulling</h2>
       <p>Later the same day I went back for the sources the first
       prototype skipped. Several turned out to be free after all.
@@ -235,3 +242,4 @@ footer{border-top:1px solid #e5e5e5;padding:20px 0 40px;color:#6c757d;font-size:
 </div>
 </body>
 </html>
+
