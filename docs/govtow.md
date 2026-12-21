@@ -14,7 +14,7 @@ Stated by the source, and binding on every measure:
   Independent School District Police, or Harris County Sheriff's Office.
 - Vehicles are searchable only within 30 days of tow, and 30 days after
   release. OpenTow observes the source every day and keeps every
-  observation (Deferred), so its history starts at its first observation
+  Snapshot (Deferred), so its history starts at its first Snapshot
   and keeps growing. The 30-day window limits when OpenTow can see a tow,
   not how long OpenTow remembers it.
 - Therefore "number of towings" in OpenTow always means: number of
@@ -23,22 +23,22 @@ Stated by the source, and binding on every measure:
 ## 2. Provenance and counting rules
 
 The rules that keep counts honest. Provenance terms (Deferred):
-Observation (one daily capture of the source), First Seen and Last Seen
-(the first and last Observations that include a Tow), Aged Out (no
+Snapshot (one daily capture of the source), First Seen and Last Seen
+(the first and last Snapshots that include a Tow), Aged Out (no
 longer returned by the source, with no release reported), Settled (a
 Tow Date whose count can no longer grow).
 
-- OpenTow takes one Observation of the source each day and keeps every
-  Observation. The same Tow appears in many Observations. Count Tows,
+- OpenTow takes one Snapshot of the source each day and keeps every
+  Snapshot. The same Tow appears in many Snapshots. Count Tows,
   never records.
 - A Tow can be reported late, so new Tows for a Tow Date can appear for
   up to 30 days after it. A Tow Date is Settled once that window has
-  passed with no gap in Observations long enough to miss a Tow. Missing
+  passed with no gap in Snapshots long enough to miss a Tow. Missing
   a single day loses nothing.
 - A Tow that stops appearing has Aged Out. Aging out is not a release,
   unless the vehicle vanished while the source's rules say it should
   still be listed; then it is Presumed Released.
-- When a Tow's reported values change between Observations, the latest
+- When a Tow's reported values change between Snapshots, the latest
   is current and every earlier value is kept. Changes are evidence for
   the unknowns in section 3, such as whether Status moves from Towed to
   Received.
@@ -46,9 +46,9 @@ Tow Date whose count can no longer grow).
   record fields; those echoes are not attributes of a tow.
 - Source records are preserved as received, including out-of-scope and
   undefined fields. Scope decisions live in the model, not the archive.
-- Observation completeness (Deferred; formerly the data completeness
+- Snapshot completeness (Deferred; formerly the data completeness
   metric): records received against the source's own record count for
-  each query, and days with a complete observation against the days in a
+  each query, and days with a complete Snapshot against the days in a
   Period. It says how far to trust a count and is never published as a
   towing metric.
 - A reported Tow Time of 00:00 means the time is unknown, not midnight.

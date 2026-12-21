@@ -86,12 +86,18 @@ that replaces an earlier one says so.
     change. Replaces decision 11's placement of its terms. Chosen over
     one shared glossary, which mixed towing words with OpenTow's
     calculations and the source's record quirks.
+21. **Snapshot** (Dec 21): one daily capture of the source is a Snapshot,
+    replacing Observation everywhere outside this log. It is still a
+    source record term, not part of the ubiquitous language (decision 8).
+    The capture script already used the word. dbt's snapshot feature and
+    Kimball's snapshot fact tables are different things, and are named in
+    full where they come up.
 
 ## Deferred (provenance, not conceptual)
 
-- **Daily Observation, kept indefinitely**, with the terms Observation,
+- **Daily Snapshot, kept indefinitely**, with the terms Snapshot,
   First Seen, Last Seen, Aged Out, and Settled.
-- **Observation completeness**, formerly the data completeness metric.
+- **Snapshot completeness**, formerly the data completeness metric.
 - **Vehicle identifiers over years**: how long real VINs and plates are
   kept. Double Reports need only a consistent stand-in for each Vehicle;
   VIN decoding needs the real VIN once.

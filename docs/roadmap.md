@@ -66,16 +66,16 @@ received.
 ### Logical model (draft)
 
 The first business process is the Tow, at one row per Tow after Double
-Reports merge. A daily Observation log sits underneath it for provenance
+Reports merge. A daily Snapshot log sits underneath it for provenance
 and is never published. Storage Stays wait until a release lifecycle is
 observed (decision 5).
 
 | Fact table | Type | Grain | Date | Wrecker Company | Storage Lot | Towed-From Location | Area | Vehicle | Tow Type |
 |---|---|---|---|---|---|---|---|---|---|
 | Tow | Transaction | One row per Tow | Tow Date | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Observation | Periodic snapshot | One row per Tow per daily capture | Observation date | | | | | | |
+| Snapshot | Periodic snapshot (Kimball's term) | One row per Tow per daily capture | Snapshot date | | | | | | |
 
-A Tow is one event, so it is a transaction fact. The Observation log
+A Tow is one event, so it is a transaction fact. The Snapshot log
 drives First Seen, Last Seen, Aged Out, and Settled. Storage Stays, when
 they come, become an accumulating snapshot built from that log: one row
 per stay, updated as each milestone arrives.
@@ -106,7 +106,7 @@ Keys and dimensions:
 - Date: weekday, month, season, US federal holiday, Settled flag.
 - Tow Type: Incident Management, Private Property, or Unknown. Every Tow
   is Unknown until the source shows the type.
-- History: every dimension overwrites (type 1) to start. The Observation
+- History: every dimension overwrites (type 1) to start. The Snapshot
   log already keeps every value the source reported.
 
 ### Technical design
@@ -138,7 +138,7 @@ Example dates assume capture starts Monday, Jan 4, 2027.
 ## 5. Open decisions
 
 The first three block capture. Leanings are proposals; each settled one
-goes into [decisions.md](decisions.md) as decision 21 onward.
+goes into [decisions.md](decisions.md) as decision 22 onward.
 
 | # | Decision | Options | Leaning | Blocks |
 |---|---|---|---|---|

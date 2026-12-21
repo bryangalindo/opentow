@@ -83,9 +83,9 @@ waits on.
 - **Caveats**: covers HPD-reported tows only, never a company's other
   work.
 - **Chosen over**: tows by Received date, a different event that may be
-  a filled-in default; records by query date, which counts observations;
-  Shares without the unknowns, which overstate every group; counts
-  alone, which can't compare Periods.
+  a filled-in default; records by query date, which counts a Tow once per
+  Snapshot; Shares without the unknowns, which overstate every group;
+  counts alone, which can't compare Periods.
 
 #### Lot Concentration
 

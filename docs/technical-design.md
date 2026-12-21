@@ -36,17 +36,18 @@ records stay in the private archive; only measure tables reach the site.
 flowchart TD
     C["Capture · Python, daily<br/>all pages saved as received, plus a manifest"]
     R["Raw archive · private<br/>govtow/YYYY-MM-DD.jsonl, never edited"]
-    S["Staging · views<br/>stg_govtow__observations"]
-    I["Intermediate<br/>int_tow_observations (incremental), int_tows__double_reports_merged"]
+    S["Staging · views<br/>stg_govtow__snapshots"]
+    I["Intermediate<br/>int_tow_snapshots (incremental), int_tows__double_reports_merged"]
     M["Marts · tables<br/>fct_tows, dimensions, measure tables"]
     W["Site · opentow.io<br/>JSON exports, aggregates only"]
     C --> R --> S --> I --> M --> W
 ```
 
 Staging translates source fields into OpenTow's language at the boundary.
-The Observation log is one incremental intermediate model. dbt snapshots
-don't fit, because GovTow has no reliable updated-at timestamp and a Tow
-dropping off the list is itself evidence.
+The Snapshot log is one incremental intermediate model. It is not built
+with dbt's snapshot feature, which doesn't fit because GovTow has no
+reliable updated-at timestamp and a Tow dropping off the list is itself
+evidence.
 
 Tests by layer: pytest and a missed-day alert for capture; source
 freshness on the raw archive; `not_null` and `accepted_values` in
@@ -56,7 +57,7 @@ key and Shares that add up to 100% in the marts.
 Still to settle in this section:
 
 - dbt project layout and model naming.
-- Incremental strategy for the Observation log.
+- Incremental strategy for the Snapshot log.
 - Where dbt runs in CI, and how the DuckDB file moves between runs.
 - The JSON export format the site reads.
 
