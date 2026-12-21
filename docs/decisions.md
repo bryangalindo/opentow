@@ -2,7 +2,7 @@
 
 Every settled decision behind [conceptual-model.md](conceptual-model.md),
 [metrics.md](metrics.md), and [govtow.md](govtow.md), settled with Bryan
-Dec 17-20, 2026, one decision at a time. Numbers never change. A decision
+Dec 17-21, 2026, one decision at a time. Numbers never change. A decision
 that replaces an earlier one says so.
 
 ## Log
@@ -77,6 +77,15 @@ that replaces an earlier one says so.
     storage. Replaces decision 12's one card per metric; a Spike is a
     flag on the day breakdown, and Pickup Hotspots are the top places in
     the pickup place breakdown.
+20. **Domain terms only** (Dec 21): the ubiquitous language holds only
+    words used in Houston towing. Period, Share, Baseline, Spike, Pickup
+    Hotspot, Lot Concentration, and Extra Haul move to metrics.md. Double
+    Report, Vehicle Unidentified, and Presumed Released move to
+    govtow.md, along with the list of source fields that decision 12
+    left out of the attributes. Definitions of the moved terms do not
+    change. Replaces decision 11's placement of its terms. Chosen over
+    one shared glossary, which mixed towing words with OpenTow's
+    calculations and the source's record quirks.
 
 ## Deferred (provenance, not conceptual)
 

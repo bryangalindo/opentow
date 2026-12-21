@@ -15,9 +15,13 @@ Stack: dbt + DuckDB, Python, static site in `site/`.
 
 ## Project rules
 
-- Modelling follows domain-driven design. For language, scope,
-  counting, and metrics, the conceptual model wins, and this file
-  doesn't repeat it. Source terms come from a foreign context:
+- Modelling follows domain-driven design. For language and
+  scope, `docs/conceptual-model.md` wins; for metrics,
+  `docs/metrics.md`; for source records and counting, `docs/govtow.md`.
+  This file doesn't repeat them. Only words used in Houston towing go in
+  the ubiquitous language. Write the language from public sources and
+  the source's website first; use API responses only afterwards, to
+  test it. Source terms come from a foreign context:
   translate them at the boundary, never adopt them raw.
 - No PII in this public repo. Samples are redacted; keep them that
   way. Never commit real VINs, plates, phone numbers, owner details.

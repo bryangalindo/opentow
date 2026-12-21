@@ -1,8 +1,9 @@
 # Metrics
 
 The questions OpenTow answers, the measures that answer them, and the
-breakdowns that split them. Every term is defined in
-[conceptual-model.md](conceptual-model.md).
+breakdowns that split them. Domain terms are defined in
+[conceptual-model.md](conceptual-model.md), metric terms in section 2, and
+source record terms in [govtow.md](govtow.md).
 
 Guiding question: who tows vehicles in Houston, from where, to which
 storage lots, and how concentrated is it? OpenTow describes towing. It
@@ -51,6 +52,21 @@ Unless a card says otherwise, a measure:
 A measure or breakdown that needs an outside source waits until that
 source is checked for coverage, cost, licence, and stable definitions.
 Each outside source is a separate context that OpenTow conforms to.
+
+### Metric terms
+
+OpenTow's own words for its calculations. They build on the domain terms
+but are not part of the ubiquitous language.
+
+| Term | Means | Does not mean |
+|---|---|---|
+| Period | A stated, inclusive range of Tow Dates. Every metric names its Period | The source's query window; the 30-day search window |
+| Share | A count divided by all Tows in the same Period and scope. Tows with an unknown value stay in the denominator | A share of identified tows only |
+| Baseline | The typical Tow count for the same day of week over the previous eight weeks | The average of all days |
+| Spike | A day whose Tow count is above its Baseline by more than the usual day-to-day swings for that weekday | Wrongdoing. Storms, holidays, and events cause Spikes |
+| Pickup Hotspot | A Towed-From place with far more Tows of different Vehicles than a typical place, in a Period | A single home; evidence of wrongdoing |
+| Lot Concentration | The Share of a Wrecker Company's Tows that go to one Storage Lot | Ownership, or a reason for the pattern |
+| Extra Haul | How much farther a Tow carried a Vehicle than the nearest Storage Lot that could have taken it | The whole trip |
 
 ## 3. Measures
 
