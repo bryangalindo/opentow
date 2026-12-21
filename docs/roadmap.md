@@ -158,7 +158,7 @@ Example dates assume capture starts Monday, Jan 4, 2027.
 ## 5. Open decisions
 
 The first three block capture. Leanings are proposals; each settled one
-goes into [decisions.md](decisions.md) as decision 22 onward.
+goes into [decisions.md](decisions.md) as decision 23 onward.
 
 | # | Decision | Options | Leaning | Blocks |
 |---|---|---|---|---|

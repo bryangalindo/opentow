@@ -42,6 +42,9 @@ Tow Date whose count can no longer grow).
   is current and every earlier value is kept. Changes are evidence for
   the unknowns in section 3, such as whether Status moves from Towed to
   Received.
+- A Double Report's records become one Tow. Each value is the one its
+  records agree on once translated; when they disagree, it is unknown
+  (decision 22).
 - Query date is not Tow Date. The source echoes its query window back in
   record fields; those echoes are not attributes of a tow.
 - Source records are preserved as received, including out-of-scope and

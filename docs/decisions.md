@@ -92,6 +92,15 @@ that replaces an earlier one says so.
     The capture script already used the word. dbt's snapshot feature and
     Kimball's snapshot fact tables are different things, and are named in
     full where they come up.
+22. **Double Report values** (Dec 21): a Tow merged from a Double Report
+    compares its records' latest values after translation: wrecker names
+    through the name-matching seed, normalised addresses, and a 00:00 Tow
+    Time as missing. When one distinct value remains, the Tow takes it.
+    When the records disagree, the value is unknown and shown as its own
+    group, and a test warns if disagreements grow. Chosen over taking
+    every value from one record, which guesses which wrecker company is
+    right, and over keeping disagreeing records apart, which counts one
+    Tow twice and breaks decision 10.
 
 ## Deferred (provenance, not conceptual)
 
